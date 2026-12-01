@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-01",
+ "fetched_at": "2026-12-01T11:18:57",
+ "source": "MOEX ISS + CBR",
+ "boards": {},
+ "cbr": {
+  "USD": 82.3692,
+  "EUR": 90.2519,
+  "CNY": 12.3651
+ },
+ "errors": [
+  "shares: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)>",
+  "bonds: URLError: <urlopen error [Errno 104] Connection reset by peer>",
+  "index: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)>"
+ ]
+}
