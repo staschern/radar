@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-04",
+ "fetched_at": "2026-12-04T11:30:15",
+ "source": "MOEX ISS + CBR",
+ "boards": {
+  "shares": {},
+  "bonds": {},
+  "index": {}
+ },
+ "cbr": {
+  "USD": 82.838,
+  "EUR": 89.9289,
+  "CNY": 12.4213
+ },
+ "errors": []
+}

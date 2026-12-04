@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Утренний радар — 2026-12-04</title>
+<style>
+  :root{
+    --bg:#0a0e16; --card:#131a26; --card-2:#0f1520; --line:#232d3d;
+    --text:#e8edf5; --muted:#8a97ab; --dim:#5d6879;
+    --gold:#e0a95c; --blue:#5b9bf5; --up:#5bd88a; --down:#e08a8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font-family:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 64px}
+  .hero{border:1px solid var(--line); border-radius:14px; background:
+    linear-gradient(160deg,#141c2b 0%,var(--card) 60%); padding:30px 28px; margin-bottom:22px}
+  .eyebrow{color:var(--gold); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
+  h1{margin:10px 0 6px; font-size:clamp(26px,5vw,40px); line-height:1.15; font-weight:800; letter-spacing:-.02em}
+  .hero .date{color:var(--muted); font-size:14px}
+  .trigger{margin-top:16px; padding:14px 16px; border-left:3px solid var(--gold);
+    background:rgba(224,169,92,.07); border-radius:0 10px 10px 0; font-size:16px}
+  .pulse{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:12px; margin-top:20px}
+  .metric{background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .metric .k{color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+  .metric .v{font-size:22px; font-weight:700; margin-top:6px; letter-spacing:-.02em}
+  .metric .d{font-size:13px; margin-top:2px; font-weight:600}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .metric.accent .v{color:var(--gold)} .metric.fx .v{color:var(--blue)}
+  .nodata{color:var(--dim); font-style:italic; font-weight:400}
+  section{background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:24px 26px; margin-bottom:18px}
+  h2{margin:0 0 4px; font-size:20px; font-weight:700; color:var(--gold); letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:18px}
+  h3{margin:22px 0 8px; font-size:15px; font-weight:700}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+  .fact{background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .fact .n{color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.1em}
+  .fact p{margin:8px 0 0; font-size:14px}
+  .tag{display:inline-block; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 8px; border-radius:999px; font-weight:700; vertical-align:middle}
+  .tag.fact{background:rgba(91,155,245,.14); color:var(--blue); border:1px solid rgba(91,155,245,.3)}
+  .tag.est{background:rgba(224,169,92,.12); color:var(--gold); border:1px solid rgba(224,169,92,.3)}
+  .est-note{color:var(--dim); font-size:12px; font-style:italic}
+  .score{display:flex; align-items:center; gap:14px; margin:14px 0}
+  .score .bar{flex:1; height:8px; background:#1b2433; border-radius:999px; overflow:hidden}
+  .score .fill{height:100%; background:linear-gradient(90deg,var(--gold),var(--down)); border-radius:999px}
+  .score .num{font-size:26px; font-weight:800; color:var(--gold); min-width:76px; text-align:right}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:12px}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:560px}
+  th{text-align:left; color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:600; padding:0 12px 10px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:11px 12px 11px 0; border-bottom:1px solid rgba(35,45,61,.55); vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .ticker{font-weight:700; letter-spacing:.02em}
+  .instr{font-weight:700; letter-spacing:.02em; line-height:1.35}
+  .instr .code{display:block; font-weight:400; font-size:11px; color:var(--dim);
+    letter-spacing:.04em; margin-top:2px; font-variant-numeric:tabular-nums}
+  td .instr{white-space:normal}
+  .num{font-variant-numeric:tabular-nums}
+  .scen{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--card-2)}
+  .scen .h{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .scen .name{font-weight:700}
+  .scen .p{font-size:20px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums}
+  .scen.base{border-left:3px solid var(--gold)}
+  .scen.pos{border-left:3px solid var(--up)}
+  .scen.neg{border-left:3px solid var(--down)}
+  .scen dl{margin:10px 0 0; font-size:13px}
+  .scen dt{color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-top:8px}
+  .scen dd{margin:2px 0 0}
+  .chain{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px}
+  .chain .node{background:var(--card-2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 14px; font-size:13px; font-weight:600}
+  .chain .arrow{color:var(--gold); font-size:18px; line-height:1}
+  .empty{border:1px dashed var(--line); border-radius:12px; padding:20px;
+    color:var(--muted); font-size:14px; text-align:center; background:rgba(35,45,61,.16)}
+  .foot{display:flex; justify-content:space-between; gap:14px; margin-top:20px; padding-top:14px;
+    border-top:1px solid var(--line); color:var(--dim); font-size:11px}
+  .disclaimer{margin-top:26px; padding:16px 18px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card-2); color:var(--muted); font-size:12px; line-height:1.6}
+  @media print{body{background:var(--bg)} .wrap{max-width:none; padding:0}
+    section,.hero,.fact,.scen,.metric{break-inside:avoid; page-break-inside:avoid} h2{break-after:avoid}}
+  @media (max-width:560px){section{padding:18px 16px} .wrap{padding:16px 12px 40px} .hero{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Утренний радар · Российский рынок</div>
+    <h1>Risk-off продолжается, но крипто-обвал резко тормозит</h1>
+    <div class="date">Пятница, 4 декабря 2026 · подготовлено ~14:35 мск</div>
+    <div class="trigger"><strong>Триггер дня.</strong> IMOEX -0,87% день / -3,47% неделя на фоне слабой
+      ширины рынка (33% бумаг в плюсе) и падения нефти (-1,81%), при этом вчерашний крипто-обвал
+      (BTC -11,22%/24ч) резко замедлился (-3,36% сегодня), а ETH/SOL/AAVE развернулись в плюс.</div>
+    <div class="pulse">
+      <div class="metric"><div class="k">IMOEX</div><div class="v num">2 282,95</div>
+        <div class="d down">-0,87% день · -3,47% неделя</div></div>
+      <div class="metric fx"><div class="k">USD/RUB · ЦБ</div><div class="v num">82,8380</div>
+        <div class="d down">-0,25% к предыдущему курсу</div></div>
+      <div class="metric fx"><div class="k">CNY/RUB · ЦБ</div><div class="v num">12,4213</div>
+        <div class="d down">-0,08%</div></div>
+      <div class="metric accent"><div class="k">Ключевая ставка</div><div class="v num">14,0%</div>
+        <div class="d flat">4-й+ раз без изменений · заседание 18.12.2026</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Три главных факта дня</h2>
+    <div class="sub">Проверяемые утверждения с источником.</div>
+    <div class="cards">
+      <div class="fact"><div class="n">01</div><p>IMOEX 2 282,95 (живой, MOEX ISS CURRENTVALUE, ~14:30 мск) — -0,87% к <strong>официальному закрытию</strong> 03.12 (2 303,04) и -3,47% к закрытию 27.11 (2 364,93).</p></div>
+      <div class="fact"><div class="n">02</div><p>Ширина рынка: из 122 ликвидных бумаг (оборот ≥10 млн ₽) растут 40, падают 80 (32,8% в плюсе) — широкий, но умеренный откат.</p></div>
+      <div class="fact"><div class="n">03</div><p>BTC $50 973 (CoinGecko, -3,36%/24ч) — обвал резко замедлился (вчера -11,22%); ETH +2,70%, SOL +3,88%, AAVE +0,54% впервые развернулись в плюс при BTC ещё в минусе.</p></div>
+    </div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 2</span></div>
+  </section>
+
+  <section>
+    <h2>Рыночная панель</h2>
+    <div class="sub">Данные на ~14:30 мск. Источники: MOEX ISS (HTTP-обход, сертификат РФ не доверен прокси — methodology §29), ЦБ РФ (cbr.ru, штатно HTTPS), CoinGecko.</div>
+    <div class="pulse">
+      <div class="metric"><div class="k">RGBI</div><div class="v num">110,52</div><div class="d down">-0,29% день · -0,75% неделя</div></div>
+      <div class="metric"><div class="k">ОФЗ 10 лет (26243)</div><div class="v num">17,07%</div><div class="d flat">доходность, YIELD live</div></div>
+      <div class="metric"><div class="k">ОФЗ 1 год</div><div class="v nodata">нет данных</div></div>
+      <div class="metric"><div class="k">Brent (MOEX BRF7)</div><div class="v num">$91,37</div><div class="d down">-1,81% внутри дня</div></div>
+      <div class="metric accent"><div class="k">Золото GLDRUB_TOM</div><div class="v num">9 840 ₽/г</div><div class="d flat">живой биржевой курс</div></div>
+      <div class="metric"><div class="k">RUONIA</div><div class="v nodata">нет данных</div></div>
+    </div>
+
+    <h3>Движения дня <span class="tag fact">факт</span></h3>
+    <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Движения акций за день">
+      <text x="0" y="20" fill="#e8edf5" font-size="13" font-weight="700">LSRG</text>
+      <rect x="90" y="8" width="320" height="16" rx="4" fill="#e08a8a"/>
+      <text x="420" y="20" fill="#8a97ab" font-size="12">-3,26%</text>
+      <text x="0" y="56" fill="#e8edf5" font-size="13" font-weight="700">VKCO</text>
+      <rect x="90" y="44" width="262" height="16" rx="4" fill="#e08a8a"/>
+      <text x="362" y="56" fill="#8a97ab" font-size="12">-2,67%</text>
+      <text x="0" y="92" fill="#e8edf5" font-size="13" font-weight="700">SPBE</text>
+      <rect x="90" y="80" width="226" height="16" rx="4" fill="#e08a8a"/>
+      <text x="326" y="92" fill="#8a97ab" font-size="12">-2,30%</text>
+      <text x="0" y="128" fill="#e8edf5" font-size="13" font-weight="700">FIXR</text>
+      <rect x="90" y="116" width="223" height="16" rx="4" fill="#e08a8a"/>
+      <text x="323" y="128" fill="#8a97ab" font-size="12">-2,27%</text>
+      <text x="0" y="164" fill="#e8edf5" font-size="13" font-weight="700">RUAL</text>
+      <rect x="90" y="152" width="214" height="16" rx="4" fill="#e08a8a"/>
+      <text x="314" y="164" fill="#8a97ab" font-size="12">-2,18%</text>
+    </svg>
+    <p class="est-note">Ширина бара пропорциональна модулю изменения. Все пять — снижение, что согласуется со слабой шириной рынка (33% в плюсе).</p>
+
+    <h3>Валюта/ликвидность <span class="tag fact">факт</span></h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Пара</th><th>Официальный курс ЦБ</th><th>Живой биржевой курс</th><th>Разница</th></tr></thead>
+      <tbody>
+        <tr><td class="ticker">USD/RUB</td><td class="num">82,8380</td><td class="num">83,5825 (CETS, USD000UTSTOM)</td><td class="num up">+0,90%</td></tr>
+        <tr><td class="ticker">CNY/RUB</td><td class="num">12,4213</td><td class="num">12,4170 (CETS, CNYRUB_TOM)</td><td class="num flat">-0,03%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 3/5</span></div>
+  </section>
+
+  <section>
+    <h2>Ключевое событие дня</h2>
+    <div class="sub">Продолжающийся умеренный risk-off, эпицентр — вчерашний крипто-обвал, сегодня тормозит</div>
+    <h3><span class="tag fact">факт</span> Что известно</h3>
+    <p>После резкого обвала крипторынка 03.12 (BTC -11,22%/24ч) падение сегодня резко замедлилось (-3,36%),
+      а три из четырёх трекаемых альткоинов (ETH, SOL, AAVE) развернулись в плюс. На российском рынке
+      откат продолжается (IMOEX -0,87% день, -3,47% неделя), ширина слабая (33% в плюсе), Brent теряет 1,81%
+      внутри дня.</p>
+    <h3><span class="tag est">оценка</span> Что ещё не факт</h3>
+    <p>Непонятно, является ли сегодняшнее торможение крипто-обвала и разворот альткоинов началом
+      стабилизации или кратковременной передышкой перед продолжением падения — конкретного триггера
+      дивергенции (почему альты отскочили, а BTC нет) не найдено. Связь между крипто-движением и
+      динамикой IMOEX остаётся предположительной, не установленной причинно-следственно.</p>
+    <h3>Рыночный механизм</h3>
+    <p>Глобальный risk-off (крипто + нефть) обычно давит на рублёвые активы через общий аппетит к риску,
+      а не через прямой канал; защитная реакция золота (вчера +2,49%, сегодня живой курс 9 840 ₽/г) типична
+      для такого фона.</p>
+    <h3>Чувствительные бумаги <span class="tag est">оценка</span></h3>
+    <p>Экспортёры/сырьевые бумаги — через рублёвую цену сырья (Brent -1,81%); SPBE/VKCO — через общий
+      аппетит к риску на техно-секторе.</p>
+    <div class="score">
+      <div class="num">35</div>
+      <div class="bar"><div class="fill" style="width:35%"></div></div>
+    </div>
+    <p class="est-note">Оценка влияния 0–100 — аналитическая эвристика (охват/необратимость/неожиданность/
+      скорость), methodology §3. Не факт и не прогноз. flag_portfolio_review = false (пороги §4 не пройдены).</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 4</span></div>
+  </section>
+
+  <section>
+    <h2>Логика обратной связи</h2>
+    <div class="sub">Как связаны сегодняшние события. <span class="tag est">оценка</span></div>
+    <div class="chain">
+      <div class="node">Вчерашний крипто-обвал</div><div class="arrow">→</div>
+      <div class="node">Глобальный risk-off</div><div class="arrow">→</div>
+      <div class="node">Слабая ширина IMOEX (33%)</div><div class="arrow">→</div>
+      <div class="node">Защитный спрос на золото</div>
+    </div>
+    <div class="foot"><span>Схема отражает предполагаемый механизм, а не установленную причинность</span><span>Блок 9</span></div>
+  </section>
+
+  <section>
+    <h2>Watchlist I · Фиксированный список</h2>
+    <div class="sub">15 инструментов, data/watchlist_config.json. Идеи — мнение названного аналитика, не факт.</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Цена</th><th>Δ день</th><th>Зона/уровень идеи</th><th>Расстояние</th><th>Автор · статус</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">НОВАТЭК<span class="code">NVTK</span></td><td class="num">964,10</td><td class="num down">-1,29%</td>
+            <td class="num">зона 930-950 / сопр. 1050</td><td class="num">+1,48% над зоной · -8,18% до сопр.</td><td>А. Полярный, получено 01.12.2026 · наблюдение</td></tr>
+          <tr><td class="instr">Норникель<span class="code">GMKN</span></td><td class="num">107,20</td><td class="num down">н/д внутри дня</td>
+            <td class="num">104 / 78 / сопр. 138</td><td class="num">+3,08% до 104</td><td>А. Полярный · в портфеле, не достигнуто</td></tr>
+          <tr><td class="instr">Яндекс<span class="code">YDEX</span></td><td class="num">3 101,00</td><td class="num down">-1,23%</td>
+            <td class="num">вход 3250-3300 / опора 3250</td><td class="num down">-4,58% НИЖЕ опоры</td><td>Ю. Козлов · hit_entry, возможная инвалидация</td></tr>
+          <tr><td class="instr">ОЗОН<span class="code">OZON</span></td><td class="num">3 336,00</td><td class="num down">-1,62%</td>
+            <td class="num">вход 2710 / сопр. 2800, 3000</td><td class="num up">обе цели пройдены</td><td>А. Полярный · hit_target (закрыто)</td></tr>
+          <tr><td class="instr">Роснефть<span class="code">ROSN</span></td><td class="num">319,30</td><td class="num down">-0,58%</td>
+            <td class="num">вход 260-270 / сопр. 350</td><td class="num up">цель пройдена</td><td>А. Полярный · hit_target, в портфеле</td></tr>
+          <tr><td class="instr">БСП<span class="code">BSPB</span></td><td class="num">232,58</td><td class="num down">-0,50%</td>
+            <td class="num">вход 245-250 / сопр. 290-310</td><td class="num">+5,34% до зоны входа</td><td>А. Полярный · hit_entry (ранее)</td></tr>
+          <tr><td class="instr">Интер РАО<span class="code">IRAO</span></td><td class="num">2,3425</td><td class="num up">+0,06%</td>
+            <td class="num">опора 2,27 / сопр. 2,75</td><td class="num">+3,19% над опорой</td><td>А. Полярный · hit_target (закрыто)</td></tr>
+          <tr><td class="instr">Ленэнерго-п<span class="code">LSNGP</span></td><td class="num">350,05</td><td class="num down">-0,68%</td>
+            <td class="num">вход 270-280 / сопр. 400-410</td><td class="num">+14,3% до сопр.</td><td>А. Полярный · наблюдение</td></tr>
+          <tr><td class="instr">Группа Ренессанс<span class="code">RENI</span></td><td class="num">65,20</td><td class="num down">-0,88%</td>
+            <td class="num">вход 60-70 / опора 60</td><td class="num">внутри зоны</td><td>Ю. Козлов · наблюдение</td></tr>
+          <tr><td class="instr">Белуга<span class="code">BELU</span></td><td class="num">265,40</td><td class="num down">-1,12%</td>
+            <td class="num">вход 220-232 / сопр. 404</td><td class="num">+52,2% до сопр.</td><td>А. Полярный · техническая, наблюдение</td></tr>
+          <tr><td class="instr">Татнефть<span class="code">TATN</span></td><td class="num">533,60</td><td class="num down">-1,53%</td>
+            <td class="num">ориентир «от 400»</td><td class="num">далеко выше ориентира</td><td>Ю. Козлов · наблюдение</td></tr>
+          <tr><td class="instr">Татнефть-п<span class="code">TATNP</span></td><td class="num">530,20</td><td class="num down">-1,25%</td>
+            <td class="num">нет уровней</td><td class="num">—</td><td>А. Полярный · наблюдение</td></tr>
+          <tr><td class="instr">МД Медикал<span class="code">MDMG</span></td><td class="num">1 218,70</td><td class="num down">-0,23%</td>
+            <td class="num">добор «1000+»</td><td class="num">выше ориентира</td><td>Ю. Козлов · наблюдение</td></tr>
+          <tr><td class="instr">РусГидро<span class="code">HYDR</span></td><td class="num">0,4902</td><td class="num up">+1,34%</td>
+            <td class="num">вход 0,30-0,34 / сопр. 0,40</td><td class="num up">цель пройдена</td><td>А. Полярный · hit_target (закрыто)</td></tr>
+          <tr><td class="instr">Новатэк 1Р-03<span class="code">RU000A1062M5 / RU000A108RQ7</span></td><td class="num">88,36 / 90,45</td><td class="num">н/д</td>
+            <td class="num">нет ценовых уровней</td><td class="num">YTM 16,36% / 9,80%</td><td>Ю. Козлов · наблюдение, без уровней</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Уровни — зоны подтверждения гипотез, а не команды на сделку. По каждой идее — автор, дата получения, статус.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 11</span></div>
+  </section>
+
+  <section>
+    <h2>Watchlist II · Импульсные истории</h2>
+    <div class="sub">Топ-5 движений дня среди ликвидных бумаг (оборот ≥50 млн ₽), не входящих в фиксированный список.</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Тикер</th><th>Δ день</th><th>Объём</th><th>Что произошло</th><th>Устойчивость</th></tr></thead>
+        <tbody>
+          <tr><td class="ticker">LSRG</td><td class="num down">-3,26%</td><td class="num">62,5 млн ₽</td><td>Самое глубокое падение дня, без отдельного новостного триггера</td><td>Оценка не даётся <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">VKCO</td><td class="num down">-2,67%</td><td class="num">1 105,6 млн ₽</td><td>Крупный оборот, в общем русле risk-off техно-сектора</td><td>Оценка не даётся <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">SPBE</td><td class="num down">-2,30%</td><td class="num">222,8 млн ₽</td><td>Продолжение недельной слабости</td><td>Оценка не даётся <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">FIXR</td><td class="num down">-2,27%</td><td class="num">117,1 млн ₽</td><td>Без отдельного триггера</td><td>Оценка не даётся <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">RUAL</td><td class="num down">-2,18%</td><td class="num">382,7 млн ₽</td><td>В русле слабости сырьевого сегмента</td><td>Оценка не даётся <span class="tag est">оценка</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 12</span></div>
+  </section>
+
+  <section>
+    <h2>Три сценария дня</h2>
+    <div class="sub">Вероятности в сумме 100%. <span class="tag est">оценка</span></div>
+    <div class="cards">
+      <div class="scen base"><div class="h"><span class="name">Базовый</span><span class="p">50%</span></div>
+        <dl><dt>Триггер</dt><dd>Боковик/умеренное продолжение отката, крипторынок стабилизируется</dd>
+        <dt>Диапазон IMOEX</dt><dd class="num">2270-2300</dd></dl></div>
+      <div class="scen pos"><div class="h"><span class="name">Позитивный</span><span class="p">20%</span></div>
+        <dl><dt>Триггер</dt><dd>Отскок к закрытию вместе со стабилизацией крипторынка</dd>
+        <dt>Диапазон IMOEX</dt><dd class="num">выше 2300</dd></dl></div>
+      <div class="scen neg"><div class="h"><span class="name">Негативный</span><span class="p">30%</span></div>
+        <dl><dt>Триггер</dt><dd>Нефть и общий risk-off продолжают давить несмотря на паузу в крипто-обвале</dd>
+        <dt>Диапазон IMOEX</dt><dd class="num">ниже 2270</dd></dl></div>
+    </div>
+    <h3>Что подтвердилось из вчерашних сценариев</h3>
+    <p><strong>Ни базовый, ни негативный не сбылись — сбылся позитивный, неожиданно.</strong> Официальное
+      закрытие 03.12.2026 оказалось 2 303,04 — выше диапазона базового сценария (2260-2290) и выше порога
+      позитивного (>2290), хотя снимок на момент публикации прошлого выпуска (2281,79) указывал на
+      негативный исход. Конкретный пример разворота знака к закрытию (methodology §24), задокументирован
+      в research_log.md 04.12.2026.</p>
+    <div class="foot"><span>Сценарии — вероятностные суждения, не прогноз и не рекомендация</span><span>Блок 15</span></div>
+  </section>
+
+  <section>
+    <h2>16а. Глобальный макро-блок</h2>
+    <div class="sub">Каданс: дневные поля — каждый выпуск; остальные — только при новом официальном релизе.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Поле</th><th>Значение</th><th>Каданс</th></tr></thead>
+      <tbody>
+        <tr><td>UST 2Y / 10Y</td><td class="num nodata">нет данных</td><td>дневное</td></tr>
+        <tr><td>DXY</td><td class="num nodata">нет данных</td><td>дневное</td></tr>
+        <tr><td>Золото $/унц.</td><td class="num">≈3 661,08 (кросс-расчёт GLDRUB_TOM×31,1035/USDRUB живой, не прямая котировка)</td><td>дневное</td></tr>
+        <tr><td>BTC $</td><td class="num">50 973 (-3,36%/24ч)</td><td>дневное</td></tr>
+        <tr><td>Госдолг США, дефицит, доля USD в резервах, накопленная USD/RUB-инфляция</td><td>без изменений с последней записи global_macro_history.jsonl</td><td>по релизу — не проверялось в этом выпуске (бюджет сессии)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="est-note">Длинный макроцикл (смена резервной валюты, 80-120 лет) — аналитическая гипотеза, не факт.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 16а</span></div>
+  </section>
+
+  <section>
+    <h2>16б. Крипто-блок</h2>
+    <div class="sub">Мнение источника IF+ с атрибуцией, не индивидуальная инвестиционная рекомендация агента.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Актив</th><th>Цена</th><th>Δ 24ч</th><th>Рекомендация источника</th></tr></thead>
+      <tbody>
+        <tr><td class="ticker">BTC</td><td class="num">$50 973</td><td class="num down">-3,36%</td><td>Держать, добавлять на откатах — цена глубоко в негативном сценарии ($62-70к), оба breakdown-триггера ($75к/$72к) пройдены</td></tr>
+        <tr><td class="ticker">ETH</td><td class="num">$1 562,94</td><td class="num up">+2,70%</td><td>Держать, добавлять на откатах</td></tr>
+        <tr><td class="ticker">SOL</td><td class="num">$66,89</td><td class="num up">+3,88%</td><td>Держать, не наращивать</td></tr>
+        <tr><td class="ticker">AAVE</td><td class="num">$88,20</td><td class="num up">+0,54%</td><td>Наращивать долю — крупнейший разрыв цена/бизнес по модели источника</td></tr>
+      </tbody>
+    </table></div>
+    <p>Темп обвала резко замедлился (-3,36% против -11,22% вчера), альткоины впервые развернулись в плюс при
+      BTC ещё в минусе — возможный ранний сигнал стабилизации, не подтверждённый тренд.</p>
+    <h3>Пятничный план на субботнюю ребалансировку крипто-портфеля</h3>
+    <p>Основа — снимок фактического портфеля заказчика от 28.11.2026 (новых данных не поступало уже неделю).
+      Приоритет №1 без изменений — <strong>AAVE</strong> (крупнейший недовес, -1,50 п.п. на последнем снимке);
+      ориентир лимитной заявки на 2-4% ниже текущей цены $88,20 → примерно <strong>$84,67-$86,44</strong>.
+      Остальные классы (BTC, ETH, SOL, стейблкоины) были практически на цели на 28.11 — отдельных приоритетов нет.
+      Это предварительный план, не факт исполнения.</p>
+    <div class="foot"><span>Мнение источника IF+ с атрибуцией, не рекомендация агента</span><span>Блок 16б</span></div>
+  </section>
+
+  <section>
+    <h2>Итоговый watchlist и главный риск</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Ключевой уровень</th><th>Что подтверждает</th><th>Что отменяет</th></tr></thead>
+        <tbody>
+          <tr><td class="ticker">NVTK</td><td class="num">зона 930-950 / сопр. 1050</td><td>Закрепление в зоне ≥2 дней подряд</td><td>Уход ниже 930 без возврата</td></tr>
+          <tr><td class="ticker">YDEX</td><td class="num">опора 3250</td><td>Возврат выше 3250 и закрепление</td><td>Устойчивое закрытие ниже 3250 — инвалидация hit_entry</td></tr>
+          <tr><td class="ticker">GMKN</td><td class="num">104 / 138</td><td>Закрытие выше 104 два дня подряд</td><td>Новое снижение ниже 100</td></tr>
+          <tr><td class="ticker">BTC</td><td class="num">$75к / $72к (пройдены)</td><td>Возврат выше $72 тыс. с закреплением</td><td>Закрепление ниже $50 тыс.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Главный риск</h3>
+    <p>Продолжение глобального risk-off (крипто + нефть) без явного катализатора стабилизации — широкая,
+      но умеренная по глубине слабость рынка, риск-score 35/100.</p>
+    <h3>Методология</h3>
+    <p class="est-note">Дельты — к официальному закрытию предыдущего торгового дня (methodology §1); сегодня
+      база пересчитана от официального закрытия 03.12 (2 303,04), а не от внутридневного снимка, записанного
+      накануне (2281,79) — см. research_log.md.</p>
+    <div class="foot"><span>Пересмотр портфеля требуется: нет</span><span>Блок 16</span></div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Дисклеймер.</strong> Материал носит информационно-аналитический характер и
+    <strong>не является индивидуальной инвестиционной рекомендацией</strong>. Указанные уровни —
+    зоны подтверждения гипотез, а не сигналы к совершению сделок. Факты отделены от оценок и
+    сценариев соответствующими пометками; оценки получены эвристически и могут быть ошибочны.
+    Данные собраны из открытых источников на ~14:30 мск 04.12.2026 и могли измениться к моменту чтения.
+    Автор не несёт ответственности за решения, принятые на основе этого материала.
+  </div>
+
+</div>
+</body>
+</html>
