@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Утренний радар — 2026-12-07</title>
+<style>
+  :root{
+    --bg:#0a0e16; --card:#131a26; --card-2:#0f1520; --line:#232d3d;
+    --text:#e8edf5; --muted:#8a97ab; --dim:#5d6879;
+    --gold:#e0a95c; --blue:#5b9bf5; --up:#5bd88a; --down:#e08a8a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 64px}
+  .hero{border:1px solid var(--line); border-radius:14px; background:
+    linear-gradient(160deg,#141c2b 0%,var(--card) 60%); padding:30px 28px; margin-bottom:22px}
+  .eyebrow{color:var(--gold); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
+  h1{margin:10px 0 6px; font-size:clamp(28px,5vw,44px); line-height:1.1; font-weight:800; letter-spacing:-.02em}
+  .hero .date{color:var(--muted); font-size:14px}
+  .trigger{margin-top:16px; padding:14px 16px; border-left:3px solid var(--gold);
+    background:rgba(224,169,92,.07); border-radius:0 10px 10px 0; font-size:16px}
+  .pulse{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:12px; margin-top:20px}
+  .metric{background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .metric .k{color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+  .metric .v{font-size:24px; font-weight:700; margin-top:6px; letter-spacing:-.02em}
+  .metric .d{font-size:13px; margin-top:2px; font-weight:600}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .metric.accent .v{color:var(--gold)}
+  .metric.fx .v{color:var(--blue)}
+  .nodata{color:var(--dim); font-style:italic; font-weight:400}
+  section{background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:24px 26px; margin-bottom:18px}
+  h2{margin:0 0 4px; font-size:20px; font-weight:700; color:var(--gold); letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:18px}
+  h3{margin:22px 0 8px; font-size:15px; font-weight:700}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+  .fact{background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .fact .n{color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.1em}
+  .fact p{margin:8px 0 0; font-size:14px}
+  .tag{display:inline-block; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 8px; border-radius:999px; font-weight:700; vertical-align:middle}
+  .tag.fact{background:rgba(91,155,245,.14); color:var(--blue); border:1px solid rgba(91,155,245,.3)}
+  .tag.est{background:rgba(224,169,92,.12); color:var(--gold); border:1px solid rgba(224,169,92,.3)}
+  .est-note{color:var(--dim); font-size:12px; font-style:italic}
+  .score{display:flex; align-items:center; gap:14px; margin:14px 0}
+  .score .bar{flex:1; height:8px; background:#1b2433; border-radius:999px; overflow:hidden}
+  .score .fill{height:100%; background:linear-gradient(90deg,var(--gold),var(--down)); border-radius:999px}
+  .score .num{font-size:26px; font-weight:800; color:var(--gold); min-width:76px; text-align:right}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:12px}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:560px}
+  th{text-align:left; color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:600; padding:0 12px 10px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:11px 12px 11px 0; border-bottom:1px solid rgba(35,45,61,.55); vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .ticker{font-weight:700; letter-spacing:.02em}
+  .instr{font-weight:700; letter-spacing:.02em; line-height:1.35}
+  .instr .code{display:block; font-weight:400; font-size:11px; color:var(--dim);
+    letter-spacing:.04em; margin-top:2px; font-variant-numeric:tabular-nums}
+  td .instr{white-space:normal}
+  .num{font-variant-numeric:tabular-nums}
+  .scen{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--card-2)}
+  .scen .h{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .scen .name{font-weight:700}
+  .scen .p{font-size:20px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums}
+  .scen.base{border-left:3px solid var(--gold)}
+  .scen.pos{border-left:3px solid var(--up)}
+  .scen.neg{border-left:3px solid var(--down)}
+  .scen dl{margin:10px 0 0; font-size:13px}
+  .scen dt{color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-top:8px}
+  .scen dd{margin:2px 0 0}
+  .chain{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px}
+  .chain .node{background:var(--card-2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 14px; font-size:13px; font-weight:600}
+  .chain .arrow{color:var(--gold); font-size:18px; line-height:1}
+  .empty{border:1px dashed var(--line); border-radius:12px; padding:20px;
+    color:var(--muted); font-size:14px; text-align:center; background:rgba(35,45,61,.16)}
+  .foot{display:flex; justify-content:space-between; gap:14px; margin-top:20px; padding-top:14px;
+    border-top:1px solid var(--line); color:var(--dim); font-size:11px}
+  .disclaimer{margin-top:26px; padding:16px 18px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card-2); color:var(--muted); font-size:12px; line-height:1.6}
+  .zonebox{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--card-2); margin-top:10px}
+  .zonebox .lvl{font-weight:700; color:var(--gold)}
+  .flagwatch{border:1px solid rgba(224,169,92,.4); background:rgba(224,169,92,.08); border-radius:12px; padding:12px 16px; margin-top:10px; font-size:14px}
+  @media print{
+    body{background:var(--bg)}
+    .wrap{max-width:none; padding:0}
+    section,.hero,.fact,.scen,.metric{break-inside:avoid; page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+  @media (max-width:560px){
+    section{padding:18px 16px} .wrap{padding:16px 12px 40px} .hero{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- БЛОК 1. Титул + пульс -->
+  <header class="hero">
+    <div class="eyebrow">Утренний радар · Российский рынок</div>
+    <h1>Крипто-обвал к двухлетнему минимуму, рынок РФ держится в стороне</h1>
+    <div class="date">Понедельник, 7 декабря 2026 · подготовлено ~14:15 мск</div>
+    <div class="trigger"><strong>Триггер дня.</strong> BTC обвалился до $43 018 в субботу 05.12.2026 (минимум всего периода наблюдений проекта, по независимым оценкам СМИ — минимум примерно за два года), сегодня частично восстановился до $47 613 (+2,60% к закрытию воскресенья, но ещё −6,59% к пятничному снимку радара). UST10Y впервые с 28.10.2026 вернулась выше 5%. Российский рынок акций почти не отреагировал (IMOEX 2262,14, −0,34%) — широкий, но умеренный откат. NVTK впервые вошёл в зону наблюдения 930–950 ₽; GMKN (105,12 ₽) ближе всего за всю серию подошёл к уровню 104 ₽ (+1,08%), но пока не достиг его.</div>
+
+    <div class="pulse">
+      <div class="metric"><div class="k">IMOEX</div><div class="v num">2 262,14</div>
+        <div class="d down">−0,34% за день · −0,34% за неделю</div></div>
+      <div class="metric fx"><div class="k">USD/RUB · ЦБ</div><div class="v num">83,3782</div>
+        <div class="d down">+0,65% к курсу на 04.12</div></div>
+      <div class="metric fx"><div class="k">CNY/RUB · ЦБ</div><div class="v num">12,4365</div>
+        <div class="d down">+0,12% к курсу на 04.12</div></div>
+      <div class="metric accent"><div class="k">Ключевая ставка</div><div class="v num">14,0%</div>
+        <div class="d flat">Без изменений с 23.10.2026 · заседание 18.12</div></div>
+    </div>
+  </header>
+
+  <!-- БЛОК 2. Три главных факта -->
+  <section>
+    <h2>Три главных факта дня</h2>
+    <div class="sub">Проверяемые утверждения с источником. Интерпретация — в блоках ниже.</div>
+    <div class="cards">
+      <div class="fact"><div class="n">01</div><p>IMOEX 2 262,14 (живой снимок MOEX ISS, ~14:11 мск) — −0,34% к официальному закрытию 04.12.2026 (2 269,81).</p></div>
+      <div class="fact"><div class="n">02</div><p>BTC упал до $43 018 в субботу 05.12.2026 (Yahoo BTC-USD) — минимум всего периода наблюдений проекта (с 01.10.2026); сегодня $47 613,20 (+2,60% к воскресному закрытию).</p></div>
+      <div class="fact"><div class="n">03</div><p>UST10Y 5,08% (FRED DGS10, официальная точка 03.12.2026) — вернулась выше порога 5% впервые с 28.10.2026.</p></div>
+    </div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 2</span></div>
+  </section>
+
+  <!-- БЛОК 3. Рыночная панель -->
+  <section>
+    <h2>Рыночная панель</h2>
+    <div class="sub">Данные на ~14:11 мск, 07.12.2026. Источники: MOEX ISS (прямой HTTP, methodology §29), cbr.ru, FRED, Yahoo Finance.</div>
+    <div class="pulse">
+      <div class="metric"><div class="k">RGBI</div><div class="v num">110,42</div><div class="d flat">+0,02% к закрытию 04.12</div></div>
+      <div class="metric"><div class="k">ОФЗ 10 лет</div><div class="v num">17,01%</div><div class="d flat">интерполяция SU26240/SU26250</div></div>
+      <div class="metric"><div class="k">ОФЗ 1 год</div><div class="v num">14,25%</div><div class="d flat">интерполяция SU26232/SU26212</div></div>
+      <div class="metric"><div class="k">Brent</div><div class="v num">$92,52</div><div class="d up">+1,82% (MOEX FORTS BRF7)</div></div>
+      <div class="metric accent"><div class="k">Золото</div><div class="v num">10 126,5 ₽/г</div><div class="d up">+2,91% (GLDRUB_TOM)</div></div>
+      <div class="metric"><div class="k">RUONIA</div><div class="v num nodata">нет данных</div><div class="d flat">XLS-эндпоинт cbr.ru недоступен несколько недель</div></div>
+    </div>
+
+    <h3>Движения дня (топ-5 по модулю, оборот ≥50 млн ₽)</h3>
+    <svg viewBox="0 0 640 180" width="100%" role="img" aria-label="Движения акций за день">
+      <text x="0" y="20" fill="#e8edf5" font-size="13" font-weight="700">VSEH</text>
+      <rect x="90" y="8" width="320" height="16" rx="4" fill="#e08a8a"/>
+      <text x="418" y="20" fill="#8a97ab" font-size="12">−13,15%</text>
+
+      <text x="0" y="52" fill="#e8edf5" font-size="13" font-weight="700">DELI</text>
+      <rect x="90" y="40" width="258" height="16" rx="4" fill="#e08a8a"/>
+      <text x="356" y="52" fill="#8a97ab" font-size="12">−10,59%</text>
+
+      <text x="0" y="84" fill="#e8edf5" font-size="13" font-weight="700">IVAT</text>
+      <rect x="90" y="72" width="137" height="16" rx="4" fill="#5bd88a"/>
+      <text x="235" y="84" fill="#8a97ab" font-size="12">+5,65%</text>
+
+      <text x="0" y="116" fill="#e8edf5" font-size="13" font-weight="700">SMLT</text>
+      <rect x="90" y="104" width="98" height="16" rx="4" fill="#e08a8a"/>
+      <text x="196" y="116" fill="#8a97ab" font-size="12">−4,03%</text>
+
+      <text x="0" y="148" fill="#e8edf5" font-size="13" font-weight="700">LSRG</text>
+      <rect x="90" y="136" width="91" height="16" rx="4" fill="#e08a8a"/>
+      <text x="189" y="148" fill="#8a97ab" font-size="12">−3,72%</text>
+    </svg>
+    <p class="est-note">VSEH (ВИ.ру/ВсеИнструменты.ру) и DELI (Делимобиль) — конкретного новостного триггера целевым поиском не найдено. IVAT (ИВА/IVA Technologies) — единственный заметный рост в топ-5. Девелоперы SMLT (Самолёт) и LSRG (ЛСР) заметно слабее рынка — возможная секторальная тема, отдельно новостями не подтверждена. Ширина бара пропорциональна модулю изменения.</p>
+    <p class="est-note">Ширина рынка: 41,6% бумаг в плюсе (137 бумаг с оборотом ≥10 млн ₽, снимок ~14:11 мск), суммарный оборот (частичный день) — 64,2 млрд ₽.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 3</span></div>
+  </section>
+
+  <!-- БЛОК 4. Ключевое событие дня -->
+  <section>
+    <h2>Ключевое событие дня</h2>
+    <div class="sub">Крипторынок: обвал BTC до двухлетнего минимума на выходных, частичное восстановление сегодня</div>
+
+    <h3><span class="tag fact">факт</span> Что известно</h3>
+    <p>После резкого ускорения распродажи в четверг 03.12.2026 (BTC −11,22%/24ч, CoinGecko) падение продолжилось в выходные: субботний минимум $43 018 (Yahoo BTC-USD) — минимум всего периода наблюдений проекта (с 01.10.2026) и, по независимым СМИ-оценкам (не первичный источник), минимум примерно за два года. Сегодня частичное восстановление до $47 613,20 (+2,60% к закрытию воскресенья, но ещё −6,59% к пятничному снимку радара). По сообщениям нескольких крипто-СМИ: ликвидации на рынке ~$1,86 млрд, по одной из оценок — крупнейшее однодневное процентное падение со времён краха FTX в 2022 году.</p>
+
+    <h3><span class="tag est">оценка</span> Что ещё не факт</h3>
+    <p>Называемые СМИ причины — предупреждение NSA о риске для шифрования со стороны квантовых вычислений, уязвимое положение крупных держателей (Strategy/Saylor — цена ниже средней цены покупки компании, ~$75 424) и неопределённость перед заседанием ФРС 08–09.12.2026 — это атрибутированные мнения источников, не проверенная агентом причинно-следственная связь. Отдельно целевым поиском проверено и не найдено прямой связи обвала 02–03.12.2026 с Россией или Китаем. Является ли нынешний уровень разворотной точкой или промежуточной остановкой — неизвестно.</p>
+
+    <h3>Рыночный механизм</h3>
+    <p>Крупная ликвидация плечевых позиций ускоряет падение само по себе (каскад маржин-коллов), независимо от первоначального новостного триггера. Рост доходности UST (UST10Y выше 5%) исторически ассоциируется с оттоком из рискованных активов глобально, включая крипторынок, хотя прямая причинность по каждому конкретному дню не доказывается. На российский рынок акций это почти не передалось — корреляция IMOEX с крипторынком в этом проекте и ранее не была устойчивой.</p>
+
+    <h3>Чувствительные бумаги <span class="tag est">оценка</span></h3>
+    <p>Внутри крипто-блока — альткоины с более высокой бетой (AAVE, SOL) при новом ускорении распродажи. На российском рынке прямых чувствительных к этому событию бумаг не выявлено — сегодняшние движения дня (VSEH, DELI, SMLT, LSRG) выглядят не связанными с крипторынком.</p>
+
+    <div class="score">
+      <div class="num">32</div>
+      <div class="bar"><div class="fill" style="width:32%"></div></div>
+    </div>
+    <p class="est-note">Оценка влияния 0–100 — аналитическая эвристика (охват / необратимость / неожиданность / скорость), см. docs/knowledge/methodology.md §3. Умеренная оценка: событие крупное для крипто-блока, но слабо затрагивает основной фокус радара (российский рынок акций). Не факт и не прогноз.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 4</span></div>
+  </section>
+
+  <!-- БЛОК 5. Валюта и ликвидность -->
+  <section>
+    <h2>Валюта и ликвидность</h2>
+    <div class="sub">Официальный курс ЦБ и живой биржевой курс — рядом, с разницей (ТЗ §4в)</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Пара</th><th>Официальный ЦБ</th><th>Живой MOEX</th><th>Разница</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">Доллар США<span class="code">USD/RUB</span></td><td class="num">83,3782 ₽</td><td class="num">83,70 ₽</td><td class="num up">+0,39%</td></tr>
+          <tr><td class="instr">Юань<span class="code">CNY/RUB</span></td><td class="num">12,4365 ₽</td><td class="num">12,452 ₽</td><td class="num up">+0,12%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Официальный курс ЦБ фактически датирован 05.12.2026 (пятница) — рынок валюты не торговал в выходные, курс действует без изменений по 07.12 включительно. Разница живого и официального курса — сигнал, куда может подтянуться официальный курс завтра, а не факт сегодняшнего дня.</p>
+    <h3>Операции ЦБ на валютном рынке, ликвидность банков</h3>
+    <p class="nodata">Нет свежих данных за эту неделю — публикуется с лагом в несколько дней, целевой поиск сегодня не проводился (бюджет выпуска). Последнее опубликованное значение переносится без изменений, отдельно не процитировано в этом выпуске.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 5</span></div>
+  </section>
+
+  <!-- БЛОК 6. Инфляция и ставка -->
+  <section>
+    <h2>Инфляция и ставка</h2>
+    <div class="pulse">
+      <div class="metric"><div class="k">Недельная инфляция</div><div class="v num nodata">нет данных</div><div class="d flat">веб-поиск не даёт датированной цифры уже несколько выпусков</div></div>
+      <div class="metric"><div class="k">Годовая инфляция</div><div class="v num">≈7,26%</div><div class="d flat">оценка МЭР на 30.11.2026, не Росстат напрямую</div></div>
+      <div class="metric accent"><div class="k">Ключевая ставка</div><div class="v num">14,0%</div><div class="d flat">без изменений с 23.10.2026</div></div>
+      <div class="metric"><div class="k">RUONIA</div><div class="v num nodata">нет данных</div><div class="d flat">последнее подтверждённое — 14,07% (24.11.2026)</div></div>
+    </div>
+    <p class="est-note">Годовая цифра расходится между источниками: МЭР называет 7,26% на 30.11.2026 (Forbes.ru), Moscow Times со ссылкой на иной расчёт — 6,92% «к декабрю» без уточнения методики. Расхождение не разрешено, оба — открытые источники, не первичная публикация Росстата. Консенсус аналитиков на заседание ЦБ 18.12.2026 (последнее в году) — сохранение ставки на уровне 14%; прогноз самого ЦБ по инфляции на конец года — 7,1–7,6%.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 6</span></div>
+  </section>
+
+  <!-- БЛОК 7. ОФЗ / кривая доходности -->
+  <section>
+    <h2>ОФЗ и кривая доходности</h2>
+    <div class="pulse">
+      <div class="metric"><div class="k">RGBI</div><div class="v num">110,42</div><div class="d flat">практически без изменений к закрытию 04.12 (110,40)</div></div>
+      <div class="metric"><div class="k">ОФЗ 1 год</div><div class="v num">14,25%</div><div class="d flat">SU26232RMFS7 14,17% / SU26212RMFS9 14,32%</div></div>
+      <div class="metric"><div class="k">ОФЗ 10 лет</div><div class="v num">17,01%</div><div class="d flat">SU26240RMFS0 16,86% / SU26250RMFS9 17,15%</div></div>
+    </div>
+    <p class="est-note">Рыночный сигнал: рынок ОФЗ сегодня спокоен, почти без движения — не закладывает ни ужесточения, ни смягчения риторики перед заседанием ЦБ 18.12.2026 сверх уже известного консенсуса на сохранение ставки.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 7</span></div>
+  </section>
+
+  <!-- БЛОК 8. Корпоративные истории -->
+  <section>
+    <h2>Корпоративные истории</h2>
+    <div class="cards">
+      <div class="fact">
+        <div class="n">GMKN</div>
+        <p><span class="tag fact">факт</span> 105,12 ₽ (−1,05% день) — дистанция до уровня добора 104,00 ₽ (А. Полярный, поручение пользователя 18.11.2026) сократилась до +1,08%, минимум за всю серию наблюдений (было +1,71% 03.12.2026).</p>
+        <p><span class="tag est">оценка</span> При продолжении текущего темпа снижения уровень может быть протестирован в ближайшие дни — не прогноз цены, а наблюдение за дистанцией.</p>
+      </div>
+      <div class="fact">
+        <div class="n">NVTK</div>
+        <p><span class="tag fact">факт</span> 941,2 ₽ — впервые вошёл в зону наблюдения 930–950 ₽ (А. Полярный, получено 01.12.2026). Сопротивление 1050 ₽ — ещё +11,6%.</p>
+        <p><span class="tag est">оценка</span> Снижение до зоны заняло 6 календарных дней с момента получения идеи, совпадает с общим умеренным откатом IMOEX, отдельного специфичного для NVTK триггера не найдено.</p>
+      </div>
+      <div class="fact">
+        <div class="n">YDEX</div>
+        <p><span class="tag fact">факт</span> 3 031,5 ₽ — третий выпуск подряд ниже зоны поддержки 3 250 ₽ (−6,73%, было −4,58% на 04.12.2026).</p>
+        <p><span class="tag est">оценка</span> Зафиксированный 20.11.2026 outcome=hit_entry не переписывается задним числом, но усиливающаяся дивергенция — повод присматриваться к возможной инвалидации тезиса.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 8</span></div>
+  </section>
+
+  <!-- БЛОК 9. Логика обратной связи -->
+  <section>
+    <h2>Логика обратной связи</h2>
+    <div class="sub">Как связаны сегодняшние события. <span class="tag est">оценка</span></div>
+    <div class="chain">
+      <div class="node">Ликвидации на крипторынке (~$1,86 млрд)</div><div class="arrow">→</div>
+      <div class="node">BTC к 2-летнему минимуму ($43 018)</div><div class="arrow">→</div>
+      <div class="node">Риск-офф в альткоинах (AAVE/SOL/ETH)</div><div class="arrow">→</div>
+      <div class="node">Слабо передаётся на IMOEX (−0,34%)</div>
+    </div>
+    <div class="foot"><span>Схема отражает предполагаемый механизм, а не установленную причинность</span><span>Блок 9</span></div>
+  </section>
+
+  <!-- БЛОК 10. Техническая карта индекса -->
+  <section>
+    <h2>Техническая карта индекса</h2>
+    <div class="sub">Уровни — зоны, не точные числа, см. methodology §5. <span class="tag est">оценка</span></div>
+    <div class="zonebox"><span class="lvl">Сопротивление:</span> 2 300–2 340 ₽ (закрытия 30.11 и 03.12.2026) — подтверждение: закрытие выше два дня подряд; отмена — возврат ниже 2 280.</div>
+    <div class="zonebox"><span class="lvl">Текущая зона:</span> 2 250–2 280 (текущая цена 2 262,14, внутри диапазона последних пяти торговых дней).</div>
+    <div class="zonebox"><span class="lvl">Поддержка:</span> ~2 250 (психологический уровень, совпадает с нижней границей базового сценария дня) — ниже неё следующий ориентир не формализован, требует наблюдения.</div>
+    <p class="est-note">Ширина рынка 41,6% — умеренно слабая, не экстремальная (для сравнения: 19,44% на 20.11.2026 — минимум окна наблюдений, 85%+ в развороте 23.11.2026).</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 10</span></div>
+  </section>
+
+  <!-- БЛОК 11. Watchlist I -->
+  <section>
+    <h2>Watchlist I · Фиксированный список</h2>
+    <div class="sub">Список задаётся пользователем. По каждой идее — автор, дата, уровни, статус.</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Цена</th><th>Δ день</th><th>Уровень/зона</th><th>Дистанция</th><th>Идея</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">НОВАТЭК<span class="code">NVTK</span></td><td class="num">941,2</td><td class="num down">−1,34%</td><td class="num">930–950 (зона) / 1050 (сопр.)</td><td class="num">внутри зоны</td><td>А. Полярный, получено 01.12.2026</td><td><strong>hit_entry (07.12.2026, впервые)</strong></td></tr>
+          <tr><td class="instr">ГМК Норникель<span class="code">GMKN</span></td><td class="num">105,12</td><td class="num down">−1,05%</td><td class="num">104,00 / 78,00 (добор), 138,00 (цель)</td><td class="num">+1,08% до 104</td><td>А. Полярный, поручение 18.11.2026</td><td>не достигнут, минимальная дистанция за серию</td></tr>
+          <tr><td class="instr">Яндекс<span class="code">YDEX</span></td><td class="num">3 031,5</td><td class="num up">+0,21%</td><td class="num">3 250–3 300 (зона), поддержка 3 250</td><td class="num">−6,73% от поддержки</td><td>Ю. Козлов, получено 30.10.2026</td><td>hit_entry (20.11.2026), дивергенция усиливается</td></tr>
+          <tr><td class="instr">Роснефть<span class="code">ROSN</span></td><td class="num">313,3</td><td class="num down">−1,00%</td><td class="num">260–270 (добор), 350 (сопр.)</td><td class="num">выше обоих</td><td>А. Полярный, 18.08.2026</td><td>hit_target (12.10.2026)</td></tr>
+          <tr><td class="instr">Банк Санкт-Петербург<span class="code">BSPB</span></td><td class="num">230,92</td><td class="num down">−0,83%</td><td class="num">245–250 (добор), 290–310 (цель)</td><td class="num">ниже зоны добора</td><td>А. Полярный, 20.08.2026</td><td>hit_entry (22.08.2026), цель открыта до 20.08.2027</td></tr>
+          <tr><td class="instr">Татнефть<span class="code">TATN</span></td><td class="num">524,2</td><td class="num down">−1,04%</td><td class="num">400–420</td><td class="num">выше зоны</td><td>Ю. Козлов, 20.08.2026</td><td>открыта</td></tr>
+          <tr><td class="instr">Татнефть-п<span class="code">TATNP</span></td><td class="num">521,8</td><td class="num down">−1,02%</td><td class="num">—</td><td class="num">—</td><td>А. Полярный, 09.09.2026 (раскрытые сделки)</td><td>открыта</td></tr>
+          <tr><td class="instr">Novabev (Белуга)<span class="code">BELU</span></td><td class="num">262,6</td><td class="num down">−0,98%</td><td class="num">220–232 (добор), 404 (цель)</td><td class="num">выше зоны добора</td><td>А. Полярный, 21.08.2026 (технич.)</td><td>открыта</td></tr>
+          <tr><td class="instr">Интер РАО<span class="code">IRAO</span></td><td class="num">2,3185</td><td class="num up">+0,26%</td><td class="num">2,05–2,27 (добор), 2,75 (цель)</td><td class="num">выше обоих</td><td>А. Полярный, 21.08.2026 (технич.)</td><td>hit_target (27.10.2026)</td></tr>
+          <tr><td class="instr">Группа Ренессанс<span class="code">RENI</span></td><td class="num">65,02</td><td class="num down">−0,43%</td><td class="num">60–70 (накопление)</td><td class="num">внутри зоны (с момента идеи)</td><td>Ю. Козлов, 24.08.2026 (раскрытая сделка)</td><td>открыта</td></tr>
+          <tr><td class="instr">Ленэнерго-п<span class="code">LSNGP</span></td><td class="num">347,35</td><td class="num down">−0,50%</td><td class="num">270–280 (добор), 400–410 (цель)</td><td class="num">между зоной и целью</td><td>А. Полярный, 25.08.2026 (технич.)</td><td>риск-доля, чек-лист не пройден — не куплена</td></tr>
+          <tr><td class="instr">РусГидро<span class="code">HYDR</span></td><td class="num">0,4883</td><td class="num up">+0,12%</td><td class="num">0,30–0,34 (добор), 0,40 (цель)</td><td class="num">выше обоих</td><td>А. Полярный, 28.08.2026 (технич.)</td><td>hit_target (14.10.2026)</td></tr>
+          <tr><td class="instr">Ozon<span class="code">OZON</span></td><td class="num">3 296,5</td><td class="num down">−0,45%</td><td class="num">2710 (добор), 2800/3000 (цели)</td><td class="num">выше всех</td><td>А. Полярный, 17.09.2026</td><td>hit_target (05.10.2026)</td></tr>
+          <tr><td class="instr">Мать и дитя<span class="code">MDMG</span></td><td class="num">1 225</td><td class="num up">+0,53%</td><td class="num">1000+ (зона добора при коррекции)</td><td class="num">+22,5% выше зоны</td><td>Ю. Козлов, 18.09.2026</td><td>открыта</td></tr>
+          <tr><td class="instr">Селигдар GOLD01<span class="code">RU000A1062M5</span></td><td class="num">87,6% ном.</td><td class="num">—</td><td class="num">—</td><td class="num">YTM в золоте 17,18%</td><td>Ю. Козлов, 21.08.2026 (инструмент)</td><td>открыта</td></tr>
+          <tr><td class="instr">Селигдар GOLD03<span class="code">RU000A108RQ7</span></td><td class="num">89,39% ном.</td><td class="num">—</td><td class="num">—</td><td class="num">YTM в золоте 10,3%</td><td>Ю. Козлов, 21.08.2026 (инструмент)</td><td>резервный вариант</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Уровни — зоны подтверждения гипотез аналитиков, не команды на сделку. Чужое суждение всегда отделено от нашего указанием автора и даты.</p>
+    <div class="flagwatch"><strong>Прямые поручения пользователя:</strong> следить за GMKN (104,00 / 78,00 / 138,00 ₽, с 18.11.2026) и NVTK (930–950 / 1050 ₽, с 01.12.2026) на каждом радаре и при ребалансировке — выполнено сегодня, NVTK зафиксирован как hit_entry.</div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 11</span></div>
+  </section>
+
+  <!-- БЛОК 12. Watchlist II -->
+  <section>
+    <h2>Watchlist II · Импульсные истории</h2>
+    <div class="sub">Топ-движения дня, не входящие в фиксированный список.</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Тикер</th><th>Δ день</th><th>Оборот</th><th>Что произошло</th><th>Устойчивость</th></tr></thead>
+        <tbody>
+          <tr><td class="ticker">VSEH</td><td class="num down">−13,15%</td><td class="num">625 млн ₽</td><td>ВИ.ру (ВсеИнструменты.ру) — конкретный триггер не найден</td><td>неизвестна <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">DELI</td><td class="num down">−10,59%</td><td class="num">89 млн ₽</td><td>Делимобиль — конкретный триггер не найден</td><td>неизвестна <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">IVAT</td><td class="num up">+5,65%</td><td class="num">140 млн ₽</td><td>ИВА (IVA Technologies) — единственный заметный рост в топ-5, триггер не найден</td><td>неизвестна <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">SMLT</td><td class="num down">−4,03%</td><td class="num">916 млн ₽</td><td>Самолёт — возможная секторальная тема девелоперов</td><td>неизвестна <span class="tag est">оценка</span></td></tr>
+          <tr><td class="ticker">LSRG</td><td class="num down">−3,72%</td><td class="num">50 млн ₽</td><td>ЛСР — тот же возможный секторальный мотив, что и SMLT</td><td>неизвестна <span class="tag est">оценка</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 12</span></div>
+  </section>
+
+  <!-- БЛОК 13. Календарь недели -->
+  <section>
+    <h2>Календарь недели (08–13.12.2026)</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Дата</th><th>Событие</th></tr></thead>
+        <tbody>
+          <tr><td class="num">08–09.12</td><td>Заседание ФРС США — последнее в 2026 году, решение по ставке 09.12 (вечером по мск). Ключевой макро-триггер недели для глобальных рисковых активов, включая крипторынок.</td></tr>
+          <tr><td class="num">11.12 (пт)</td><td>Предварительный план ребалансировки криптопортфеля на субботу (rebalancing_rhythm) — по правилу проекта, формируется в день радара.</td></tr>
+          <tr><td class="num">12.12 (сб)</td><td>Ожидаемая субботняя ребалансировка криптопортфеля заказчика (если заказчик пришлёт новый скриншот — последний факт на сегодня датирован 28.11.2026, уже 9 дней).</td></tr>
+          <tr><td class="num">18.12 (чт)</td><td>Заседание Банка России по ключевой ставке — последнее в 2026 году. Консенсус аналитиков — сохранение на уровне 14,0%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Отчётности и дивидендные отсечки по бумагам watchlist на эту неделю целевым поиском не выявлены (бюджет выпуска) — не исключает их отсутствия, просто не проверено отдельно.</p>
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 13</span></div>
+  </section>
+
+  <!-- БЛОК 14. Причинно-следственная схема -->
+  <section>
+    <h2>Причинно-следственная схема (другой ракурс)</h2>
+    <div class="sub"><span class="tag est">оценка</span></div>
+    <div class="chain">
+      <div class="node">Рост доходностей UST (>5%)</div><div class="arrow">→</div>
+      <div class="node">Глобальный отток от риска</div><div class="arrow">→</div>
+      <div class="node">Крипторынок падает сильнее акций</div><div class="arrow">→</div>
+      <div class="node">IMOEX в своём умеренном нисходящем канале, без ускорения</div>
+    </div>
+    <p class="est-note">Эта цепочка — альтернативный, более макро-ориентированный ракурс на блок 9; обе схемы не доказанная причинность, а гипотезы для проверки по факту следующих дней.</p>
+    <div class="foot"><span>Схема отражает предполагаемый механизм, а не установленную причинность</span><span>Блок 14</span></div>
+  </section>
+
+  <!-- БЛОК 14а. Периодический обзор: неделя 30.11–06.12.2026 -->
+  <section>
+    <h2>Периодический обзор · Неделя 30.11–06.12.2026</h2>
+    <div class="sub">Первый радар новой календарной недели (ТЗ §4а) — радары периода: 01, 02, 03, 04.12.2026 (30.11 без выпуска).</div>
+
+    <h3>Главное, что произошло</h3>
+    <p>Ровный, без единого резкого триггера, откат российского рынка акций четыре торговых дня подряд (−0,81% / −0,20% / −0,57% / −0,87%), и один резкий, выбивающийся эпизод на крипторынке — обвал BTC −11,22%/24ч 03.12.2026 (крупнейший однодневный процентный провал серии с 01.10.2026), продолжившийся обвалом до $43 018 в субботу 05.12 (уже за пределами периода-таблицы радаров, но внутри календарной недели).</p>
+
+    <h3>Что сильнее всего повлияло на рынок <span class="tag est">оценка</span></h3>
+    <p>Для IMOEX — не одно событие, а совокупность: слабая нефть (Brent на MOEX FORTS BRF7 опускался к $91,37 к 04.12), крипто-обвал 03.12 (без установленной прямой передачи на российские акции, но совпал по времени с обвалом Brent), отсутствие новых позитивных триггеров (санкционная тема — исправленная в этом же периоде ошибка про «22-й пакет санкций ЕС», который на самом деле утверждён ещё 12.10.2026, не на ноябрьском саммите). Для крипто-блока — явно одно событие: распродажа 03.12 с ликвидациями ~$1,86 млрд.</p>
+
+    <h3>Динамика рынка за период</h3>
+    <p>IMOEX: закрытие понедельника 30.11.2026 — 2 338,81; закрытие пятницы 04.12.2026 — 2 269,81 (минимум периода). Изменение за неделю (закрытие-к-закрытию) — −2,95%. Максимум периода — 2 338,81 (30.11), минимум — 2 269,81 (04.12). Ширина рынка эпизодически поднималась до широкого отката (32,8% растущих на 04.12) без явного разворота тренда.</p>
+
+    <h3>Курс, ставка, инфляция, сырьё</h3>
+    <p>USD/RUB (официальный): 82,3692 (01.12) → 82,838 (04.12), рубль слабел умеренно в течение недели. Ключевая ставка — без изменений (14,0%), следующее решение 18.12.2026. Brent (MOEX FORTS) снижался к концу недели (94,06 → 91,37). Заседания ЦБ внутри периода не было.</p>
+
+    <h3>Портфели (модельный/контрольный)</h3>
+    <p class="nodata">Подробная сверка TWR и вклада позиций — в отдельном отчёте о пятничной ребалансировке от 04.12.2026 (объединённый запуск радар+портфели); отдельно в этом периодическом обзоре не пересчитывается (бюджет выпуска), чтобы не дублировать и не рисковать расхождением с первичным расчётом.</p>
+
+    <h3>Watchlist за период</h3>
+    <p>NVTK добавлен в фиксированный список 01.12.2026 (идея с уровнями, прямое поручение пользователя следить при каждом радаре/ребалансировке). Новых hit_target/hit_entry в основном watchlist за 01–04.12 не было (первый — сегодня, NVTK, уже в новом периоде). YDEX продолжил расходиться с зафиксированной в ноябре зоной поддержки (3250 ₽) — тема на карандаше весь период.</p>
+
+    <h3>Что подтвердилось / не подтвердилось</h3>
+    <p>04.12.2026 — очередной случай эффекта methodology §24: внутридневной снимок на момент публикации предполагал негативный/базовый сценарий, но официальное закрытие оказалось выше диапазона позитивного сценария (разворот знака к закрытию). Остальные дни периода (01–03.12) — без выпуска полноценного «что подтвердилось» в сохранённых дневных сводках за эти даты (не проверено отдельно в рамках этого обзора).</p>
+
+    <h3>Открытые вопросы на начало новой недели</h3>
+    <ul>
+      <li>Глубина и продолжительность крипто-обвала — продолжится ли распродажа после заседания ФРС 08–09.12.2026.</li>
+      <li>RUONIA и недельная инфляция Росстата — технически недоступны уже несколько недель подряд.</li>
+      <li>Расхождение годовой инфляции между источниками (7,26% МЭР vs 6,92% Moscow Times) — не разрешено.</li>
+      <li>AAVE buyback (Aavenomics 3.0) — статус не уточнялся с 05.11.2026.</li>
+      <li>Фактический криптопортфель заказчика — без обновления скриншота уже 9 дней (с 28.11.2026).</li>
+    </ul>
+    <div class="foot"><span>Периодический обзор — ТЗ Радар §4а</span><span>Блок 14а</span></div>
+  </section>
+
+  <!-- БЛОК 15. Три сценария дня -->
+  <section>
+    <h2>Три сценария дня</h2>
+    <div class="sub">Вероятности в сумме 100%. <span class="tag est">оценка</span></div>
+    <div class="cards">
+      <div class="scen base">
+        <div class="h"><span class="name">Базовый</span><span class="p">50%</span></div>
+        <dl><dt>Триггер</dt><dd>Боковик, крипто-обвал перестаёт углубляться, рынок РФ держится в диапазоне последних дней</dd>
+            <dt>Диапазон IMOEX</dt><dd class="num">2250–2280</dd></dl>
+      </div>
+      <div class="scen pos">
+        <div class="h"><span class="name">Позитивный</span><span class="p">20%</span></div>
+        <dl><dt>Триггер</dt><dd>Отскок на стабилизации крипторынка и ожидании паузы ЦБ РФ (18.12) / ФРС (9.12) без ужесточения риторики</dd>
+            <dt>Диапазон IMOEX</dt><dd class="num">выше 2280</dd></dl>
+      </div>
+      <div class="scen neg">
+        <div class="h"><span class="name">Негативный</span><span class="p">30%</span></div>
+        <dl><dt>Триггер</dt><dd>Крипто-обвал получает продолжение после заседания ФРС, либо нефть проседает дальше</dd>
+            <dt>Диапазон IMOEX</dt><dd class="num">ниже 2250</dd></dl>
+      </div>
+    </div>
+    <h3>Что подтвердилось из вчерашних сценариев</h3>
+    <p>Предыдущий выпуск — 04.12.2026 (пятница), сценарии: базовый 50% (2270–2300), позитивный 20% (выше 2300), негативный 30% (ниже 2270). Официальное закрытие дня — 2 269,81, на 0,19 пункта ниже нижней границы базового диапазона — формально сработал негативный сценарий (30%), но разница на уровне рыночного шума, а не чёткое направленное движение. GMKN в тот день (04.12) был на дистанции +3,08% от уровня 104 ₽ — сегодня дистанция сократилась до +1,08%, то есть тенденция сближения с уровнем, отмеченная 04.12, продолжилась.</p>
+    <div class="foot"><span>Сценарии — вероятностные суждения, не прогноз и не рекомендация</span><span>Блок 15</span></div>
+  </section>
+
+  <!-- БЛОК 16а. Глобальный макро-блок -->
+  <section>
+    <h2>Глобальный макро-блок</h2>
+    <div class="sub">Госдолг США, доллар, защитные активы, накопленное обесценивание USD/RUB. Присутствует в каждом выпуске; каданс полей — разный, см. пометки.</div>
+
+    <h3>Дневные поля</h3>
+    <div class="pulse">
+      <div class="metric"><div class="k">UST 2 года</div><div class="v num">4,86%</div><div class="d flat">FRED DGS2, точка 03.12.2026</div></div>
+      <div class="metric"><div class="k">UST 10 лет</div><div class="v num">5,08%</div><div class="d up">FRED DGS10, точка 03.12.2026 — выше 5% впервые с 28.10</div></div>
+      <div class="metric"><div class="k">Реальная доходность 10Y</div><div class="v num">2,11%</div><div class="d flat">FRED T10YIE, точка 04.12.2026</div></div>
+      <div class="metric accent"><div class="k">DXY</div><div class="v num">104,635</div><div class="d down">Yahoo, live</div></div>
+      <div class="metric"><div class="k">Золото</div><div class="v num">$3 794,4/унц.</div><div class="d up">Yahoo GC=F, live</div></div>
+      <div class="metric"><div class="k">Биткоин</div><div class="v num">$47 613</div><div class="d up">Yahoo, live — см. крипто-блок</div></div>
+    </div>
+
+    <h3>Неежедневные поля (события, не ежедневный лог)</h3>
+    <p><strong>Баланс ФРС (H.4.1, еженедельно):</strong> $6,737773 трлн на 02.12.2026 — две новые точки с 18.11.2026 (25.11: $6,732044 трлн; 02.12: $6,737773 трлн), нетто −$3,679 млрд за две недели после небольшого роста.</p>
+    <p class="nodata">Стоимость обслуживания долга США, бюджетный дефицит, внешний спрос на UST (TIC), доля USD в резервах (COFER), накопленный US CPI/RU CPI индекс — без новых официальных релизов с последних зафиксированных точек, значения перенесены без изменений (не пересчитывались искусственно).</p>
+
+    <h3>Сверка защитных активов</h3>
+    <p>Золото выросло заметно (+2,91% ₽/г, рост и в $/унц.) синхронно с ростом доходностей UST и ростом DXY — обычно это не типичная «защитная» реакция на смягчение доллара, скорее совпадение с общим risk-off на фоне крипто-обвала (золото как защитный актив от волатильности рисковых активов, не от обесценивания фиата конкретно сегодня). Биткоин в этот же день скорее восстанавливается после обвала, чем демонстрирует защитные свойства — расхождение поведения двух защитных активов не укладывается в единую интерпретацию, честно отмечено, не подогнано под рамку.</p>
+    <p class="est-note">Рамка длинного макроцикла смены резервной валюты (80–120 лет) — аналитическая гипотеза, не факт; сегодняшние данные не дают основания её ни подтвердить, ни опровергнуть отдельно.</p>
+
+    <h3>Watchlist устойчивых к инфляции акций</h3>
+    <p class="nodata">Список остаётся пустым (без изменений с 09.09.2026) — целевой поиск кандидатов по критериям §6 не проводился в этом выпуске (бюджет сессии).</p>
+
+    <div class="foot"><span>Аналитический материал, не индивидуальная инвестиционная рекомендация</span><span>Блок 16а</span></div>
+  </section>
+
+  <!-- БЛОК 16б. Крипто-блок -->
+  <section>
+    <h2>Крипто-блок · Стратегия IF+ (внешний источник, с атрибуцией)</h2>
+    <div class="sub">Мнение источника InvestFuture (IF+), не индивидуальная рекомендация агента. Отдельная вселенная активов, другая методология сбора — docs/knowledge/crypto_if_strategy_q4_2026.md.</div>
+
+    <div class="pulse">
+      <div class="metric"><div class="k">BTC</div><div class="v num">$47 613</div><div class="d up">+2,60% день / −6,59% к пятнице</div></div>
+      <div class="metric"><div class="k">ETH</div><div class="v num">$1 479,49</div><div class="d up">+3,37% день / −5,34% к пятнице</div></div>
+      <div class="metric"><div class="k">SOL</div><div class="v num">$62,03</div><div class="d up">+1,27% день / −7,27% к пятнице</div></div>
+      <div class="metric accent"><div class="k">AAVE</div><div class="v num">$85,42</div><div class="d up">+0,13% день / −3,15% к пятнице</div></div>
+    </div>
+
+    <h3>Уровни и сценарии BTC</h3>
+    <p>Субботний минимум $43 018 (05.12.2026) — глубоко ниже всей зоны <code>target_negative_scenario</code> источника ($62–70 тыс.), разрыв до нижней границы зоны ≈23,2% — глубина, которую референсная стратегия IF+ не описывает отдельным уровнем. Оба triggers пробоя вниз ($75 тыс. и $72 тыс., пройдены ещё в ноябре) остаются <code>met</code> без изменений.</p>
+
+    <h3>Чек-лист сценариев источника</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Условие</th><th>Статус</th><th>Комментарий</th></tr></thead>
+        <tbody>
+          <tr><td>DXY выше 102</td><td><strong>met</strong></td><td>104,635 — большой запас</td></tr>
+          <tr><td>UST10Y выше 5%</td><td><strong>met</strong></td><td>5,08% — впервые с 28.10.2026, смена статуса not_met→met</td></tr>
+          <tr><td>Brent выше $105</td><td>not_met</td><td>$92,52 — далеко от порога</td></tr>
+          <tr><td>BTC теряет оба breakdown-триггера</td><td><strong>met</strong></td><td>без изменений с 13.11.2026</td></tr>
+          <tr><td>Две недели оттоков из ETF подряд</td><td>partial</td><td>без новой проверки сегодня</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Триггеры обвала (атрибутировано СМИ, не вывод агента)</h3>
+    <p>Предупреждение NSA о риске для шифрования от квантовых вычислений; ликвидации ~$1,86 млрд 03.12.2026 (по одной из оценок — крупнейшее однодневное процентное падение со времён FTX-2022); уязвимая позиция Strategy/Saylor (цена ниже средней цены покупки компании ~$75 424); неопределённость перед заседанием ФРС 08–09.12.2026. Прямой связи с Россией/Китаем для обвала 02–03.12 не найдено — проверено отдельно.</p>
+
+    <h3>AAVE — особое внимание</h3>
+    <p class="nodata">Без отдельной целевой проверки статуса перезапуска Aavenomics 3.0 в этом выпуске (бюджет сессии) — без изменений с 05.11.2026 (подтверждена активация 27.06.2026, автовыкуп ~292 AAVE/день). Рекомендация источника — «наращивать долю» — остаётся неизменной.</p>
+
+    <h3>Квартальный календарь</h3>
+    <p>Мосбиржа спотовые торги BTC/ETH/USDT — план запуска 01.12.2026 подтверждён множественными источниками, факт штатных первых торгов не подтверждён (без изменений с 02.12.2026). Заседание ФРС 09.12.2026 — через 2 дня, решение ещё не объявлено. 27 подзаконных актов ЦБ/Минфин — без новой проверки сегодня.</p>
+
+    <h3>Фактический портфель заказчика</h3>
+    <p class="nodata">Без новых данных с 28.11.2026 — девятый день подряд без свежего скриншота. Сегодня понедельник — предварительный план на субботу формируется только по пятницам (следующий — 11.12.2026).</p>
+
+    <h3>Рекомендации источника (без изменений)</h3>
+    <p>BTC — держать, добавлять на откатах. ETH — держать, добавлять на откатах. SOL — держать, не наращивать. AAVE — наращивать долю (крупнейший разрыв цена/бизнес по мнению источника). Это мнение источника IF+ с атрибуцией, не индивидуальная инвестиционная рекомендация агента.</p>
+
+    <div class="foot"><span>Мнение внешнего источника (IF+), не индивидуальная инвестиционная рекомендация</span><span>Блок 16б</span></div>
+  </section>
+
+  <!-- БЛОК 16. Итог -->
+  <section>
+    <h2>Итоговый watchlist и главный риск</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Ключевой уровень</th><th>Что подтверждает</th><th>Что отменяет</th></tr></thead>
+        <tbody>
+          <tr><td class="ticker">GMKN</td><td class="num">104,00 ₽</td><td>Закрытие ниже уровня</td><td>Возврат выше 110 ₽ на объёме</td></tr>
+          <tr><td class="ticker">NVTK</td><td class="num">930–950 ₽ (в зоне)</td><td>Удержание в зоне или рост к 1050 ₽</td><td>Уход ниже 930 ₽</td></tr>
+          <tr><td class="ticker">YDEX</td><td class="num">3 250 ₽</td><td>Возврат выше 3 250 ₽</td><td>Два закрытия подряд ниже 3 000 ₽ (инвалидация)</td></tr>
+          <tr><td class="ticker">IMOEX</td><td class="num">2 250 / 2 300</td><td>Закрытие выше 2 300 два дня подряд</td><td>Закрытие ниже 2 250</td></tr>
+          <tr><td class="ticker">BTC</td><td class="num">$62 000</td><td>Возврат в зону $62–70 тыс.</td><td>Новый минимум ниже $43 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Главный риск</h3>
+    <p>Продолжение крипто-обвала после заседания ФРС (08–09.12.2026) и риск его более заметной передачи на рисковые активы шире, включая российский рынок, который пока держится в стороне. Вторичный риск — приближение GMKN к уровню 104 ₽ без ясного фундаментального триггера для разворота.</p>
+    <h3>Методология</h3>
+    <p class="est-note">Факты отделены от оценок явными пометками. Уровни — зоны подтверждения/отмены, не команды на сделку (methodology §5). Оценка влияния события — эвристика 0–100 (methodology §3). Risk_score и сценарии — аналитические оценки, не прогноз.</p>
+    <div class="foot"><span>Пересмотр портфеля требуется: нет</span><span>Блок 16</span></div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Дисклеймер.</strong> Материал носит информационно-аналитический характер и
+    <strong>не является индивидуальной инвестиционной рекомендацией</strong>. Указанные уровни —
+    зоны подтверждения гипотез, а не сигналы к совершению сделок. Факты отделены от оценок и
+    сценариев соответствующими пометками; оценки получены эвристически и могут быть ошибочны.
+    Данные собраны из открытых источников на 07.12.2026, ~14:11 мск, и могли измениться к моменту чтения.
+    Автор не несёт ответственности за решения, принятые на основе этого материала.
+  </div>
+
+</div>
+</body>
+</html>
