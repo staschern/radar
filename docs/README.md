@@ -32,6 +32,7 @@
 | [knowledge/portfolio_decisions_log.md](knowledge/portfolio_decisions_log.md) | Решения по портфелю и проверяемые гипотезы |
 | [knowledge/external_views.md](knowledge/external_views.md) | Внешние мнения аналитиков и каналов (мнения ≠ факты), по дате получения |
 | [knowledge/asset_dossiers.md](knowledge/asset_dossiers.md) | Тот же материал, что в external_views.md, но в разрезе эмитента/актива — для быстрого поиска |
+| [knowledge/if_plus_equity_bond_ideas_2026-12.md](knowledge/if_plus_equity_bond_ideas_2026-12.md) | IF+: ежемесячная подборка идей в акциях/облигациях (декабрь 2026) — входной материал к январской стратегической сессии |
 | [knowledge/analyst_scorecard.md](knowledge/analyst_scorecard.md) | Учёт исходов идей: что у кого сбылось |
 | [knowledge/ideas_backlog.md](knowledge/ideas_backlog.md) | Идеи и улучшения вне текущего ТЗ |
 | [knowledge/research_log.md](knowledge/research_log.md) | Журнал исследований, включая отрицательные результаты |
