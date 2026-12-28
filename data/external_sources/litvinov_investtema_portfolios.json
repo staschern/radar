@@ -1,0 +1,19 @@
+{
+  "source": "Владимир Литвинов (ИнвестТема) — 2 публичных портфеля на Intelinvest",
+  "fetch_method": "manual_only",
+  "fetch_method_note": "Intelinvest отдаёт эти страницы как JS-приложение (данные подгружаются в браузере, не в исходном HTML). В этой среде нет инструмента для выполнения JS/браузера — проверено 28.12.2026. Снимки приходят только от заказчика (скриншот или выгрузка), не скрейпятся.",
+  "portfolios": {
+    "852377": {
+      "url": "https://intelinvest.ru/public/portfolio/852377/",
+      "last_snapshot_date": null,
+      "last_received_at": null,
+      "positions_desc_by_weight": []
+    },
+    "852378": {
+      "url": "https://intelinvest.ru/public/portfolio/852378/",
+      "last_snapshot_date": null,
+      "last_received_at": null,
+      "positions_desc_by_weight": []
+    }
+  }
+}
