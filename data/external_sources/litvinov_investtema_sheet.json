@@ -1,0 +1,1006 @@
+{
+  "source": "Владимир Литвинов (ИнвестТема) — Google Sheets",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/1XnaFpYHwjH9SCvxeKNXosEBgfrVQVhtZnhAnNXkSKGk",
+  "export_url_pattern": "https://docs.google.com/spreadsheets/d/1XnaFpYHwjH9SCvxeKNXosEBgfrVQVhtZnhAnNXkSKGk/export?format=xlsx",
+  "last_checked": "2026-12-28",
+  "note": "last_checked = дата, когда это снято; TARGET-уровни в источнике датированы 13.10 без года (считаем 2026 год по разрешению заказчика). IT-сектор датирован 26.05.2026, ЗПИФн — 27.08.2025, Фин устойчивость — просто «2025 год».",
+  "archived_fields_policy": "target_level и portfolio_status архивируются при изменении (решение автора); pe/pb/ps/ev_ebitda/nd_ebitda и все поля блока «Фин устойчивость»/«ЗПИФн» перезаписываются без архива (живые/авто данные с smart-lab.ru либо табличные метрики, не решение автора на дату проверки)",
+  "tabs": {
+    "main_39_companies": {
+      "sheet_name_in_workbook": "🇷🇺 Рынок РФ",
+      "target_date_in_source": "13.10 (год не указан, считаем 2026)",
+      "companies": {
+        "GAZP": {
+          "name": "Газпром",
+          "target_level": "96",
+          "portfolio_status": "Капсула",
+          "pe": "1.3",
+          "pb": "0.1",
+          "ev_ebitda": "2.4"
+        },
+        "NVTK": {
+          "name": "НОВАТЭК",
+          "target_level": "1000",
+          "portfolio_status": "Капсула",
+          "pe": "15.8",
+          "pb": "1.0",
+          "ev_ebitda": "3.4"
+        },
+        "LKOH": {
+          "name": "Лукойл",
+          "target_level": "5500",
+          "portfolio_status": "Без позиции",
+          "pe": "8.2",
+          "pb": "1.0",
+          "ev_ebitda": "2.5"
+        },
+        "SIBN": {
+          "name": "Газпромнефть",
+          "target_level": "560",
+          "portfolio_status": "Без позиции",
+          "pe": "4.5",
+          "pb": "0.8",
+          "ev_ebitda": "2.2"
+        },
+        "ROSN": {
+          "name": "Роснефть",
+          "target_level": "340",
+          "portfolio_status": "Капсула",
+          "pe": "6.8",
+          "pb": "0.3",
+          "ev_ebitda": "1.2"
+        },
+        "TATN": {
+          "name": "Татнефть",
+          "target_level": "600",
+          "portfolio_status": "Lite",
+          "pe": "4.9",
+          "pb": "0.9",
+          "ev_ebitda": "2.6"
+        },
+        "SNGSP": {
+          "name": "Сургнфгз ап",
+          "target_level": "37",
+          "portfolio_status": "Lite",
+          "pe": "0.6",
+          "pb": "0.1",
+          "ev_ebitda": "–"
+        },
+        "GMKN": {
+          "name": "ГМК Норникель",
+          "target_level": "106",
+          "portfolio_status": "Без позиции",
+          "pe": "7.1",
+          "pb": "1.6",
+          "ev_ebitda": "4.1"
+        },
+        "CHMF": {
+          "name": "Северсталь",
+          "target_level": "640",
+          "portfolio_status": "Капсула и Lite",
+          "pe": "304.7",
+          "pb": "0.9",
+          "ev_ebitda": "4.9"
+        },
+        "MAGN": {
+          "name": "ММК",
+          "target_level": "20",
+          "portfolio_status": "Без позиции",
+          "pe": "-5.3",
+          "pb": "0.3",
+          "ev_ebitda": "1.9"
+        },
+        "ALRS": {
+          "name": "АЛРОСА",
+          "target_level": "18",
+          "portfolio_status": "Lite",
+          "pe": "-10.1",
+          "pb": "0.4",
+          "ev_ebitda": "7.2"
+        },
+        "PLZL": {
+          "name": "Полюс золото",
+          "target_level": "1000",
+          "portfolio_status": "Без позиции",
+          "pe": "5.5",
+          "pb": "4.4",
+          "ev_ebitda": "6.9"
+        },
+        "RUAL": {
+          "name": "Русал",
+          "target_level": "22",
+          "portfolio_status": "Lite",
+          "pe": "-9.5",
+          "pb": "0.4",
+          "ev_ebitda": "8.6"
+        },
+        "SBERP": {
+          "name": "Сбербанк ап",
+          "target_level": "250",
+          "portfolio_status": "Капсула и Lite",
+          "pe": "3.2",
+          "pb": "Загрузка...",
+          "ev_ebitda": "0.1"
+        },
+        "T": {
+          "name": "Тинькофф",
+          "target_level": "250",
+          "portfolio_status": "Lite",
+          "pe": "3.5",
+          "pb": "0.1",
+          "ev_ebitda": "0.1"
+        },
+        "BSPB": {
+          "name": "СПб Банк",
+          "target_level": "230",
+          "portfolio_status": "Без позиции",
+          "pe": "3.7",
+          "pb": "0.1",
+          "ev_ebitda": "0.2"
+        },
+        "MOEX": {
+          "name": "Мосбиржа",
+          "target_level": "140",
+          "portfolio_status": "Капсула и Lite",
+          "pe": "5.5",
+          "pb": "1.6",
+          "ev_ebitda": "3.8"
+        },
+        "AFKS": {
+          "name": "АФК Система",
+          "target_level": "7",
+          "portfolio_status": "Капсула",
+          "pe": "-0.4",
+          "pb": "-0.1",
+          "ev_ebitda": "3.6"
+        },
+        "RENI": {
+          "name": "Ренессанс",
+          "target_level": "66",
+          "portfolio_status": "Без позиции",
+          "pe": "6.3",
+          "pb": "0.6",
+          "ev_ebitda": "–"
+        },
+        "YDEX": {
+          "name": "Яндекс",
+          "target_level": "3200",
+          "portfolio_status": "Капсула",
+          "pe": "7.0",
+          "pb": "5.7",
+          "ev_ebitda": "4.3"
+        },
+        "OZON": {
+          "name": "OZON",
+          "target_level": "3000",
+          "portfolio_status": "Без позиции",
+          "pe": "34.0",
+          "pb": "-4.5",
+          "ev_ebitda": "3.5"
+        },
+        "HEAD": {
+          "name": "HeadHunter",
+          "target_level": "2450",
+          "portfolio_status": "Lite",
+          "pe": "5.8",
+          "pb": "-4.8",
+          "ev_ebitda": "5.2"
+        },
+        "DATA": {
+          "name": "Аренадата",
+          "target_level": "90",
+          "portfolio_status": "Lite",
+          "pe": "5.8",
+          "pb": "–",
+          "ev_ebitda": "4.6"
+        },
+        "BTBR": {
+          "name": "B2B-РТС",
+          "target_level": "113",
+          "portfolio_status": "Lite",
+          "pe": "5.5",
+          "pb": "39.3",
+          "ev_ebitda": "5.0"
+        },
+        "TRNFP": {
+          "name": "Транснефть ап",
+          "target_level": "1000",
+          "portfolio_status": "Lite",
+          "pe": "#N/A",
+          "pb": "#N/A",
+          "ev_ebitda": "#N/A"
+        },
+        "NMTP": {
+          "name": "НМТП",
+          "target_level": "6.4",
+          "portfolio_status": "Lite",
+          "pe": "3.2",
+          "pb": "0.7",
+          "ev_ebitda": "Загрузка..."
+        },
+        "RAGR": {
+          "name": "РусАгро",
+          "target_level": "67",
+          "portfolio_status": "Без позиции",
+          "pe": "5.0",
+          "pb": "0.3",
+          "ev_ebitda": "3.9"
+        },
+        "GCHE": {
+          "name": "Черкизово",
+          "target_level": "3100",
+          "portfolio_status": "Без позиции",
+          "pe": "4.4",
+          "pb": "–",
+          "ev_ebitda": "2.2"
+        },
+        "X5": {
+          "name": "X5 Group",
+          "target_level": "1900",
+          "portfolio_status": "Капсула",
+          "pe": "6.3",
+          "pb": "-4.9",
+          "ev_ebitda": "2.8"
+        },
+        "LENT": {
+          "name": "Лента",
+          "target_level": "1550",
+          "portfolio_status": "Без позиции",
+          "pe": "6.5",
+          "pb": "–",
+          "ev_ebitda": "3.9"
+        },
+        "BELU": {
+          "name": "Белуга",
+          "target_level": "240",
+          "portfolio_status": "Lite",
+          "pe": "7.1",
+          "pb": "4.1",
+          "ev_ebitda": "3.5"
+        },
+        "PHOR": {
+          "name": "Фосагро",
+          "target_level": "5000",
+          "portfolio_status": "Капсула",
+          "pe": "13.8",
+          "pb": "2.3",
+          "ev_ebitda": "7.8"
+        },
+        "AKRN": {
+          "name": "Акрон",
+          "target_level": "16000",
+          "portfolio_status": "Lite",
+          "pe": "12.2",
+          "pb": "2.2",
+          "ev_ebitda": "6.9"
+        },
+        "MTSS": {
+          "name": "МТС",
+          "target_level": "160",
+          "portfolio_status": "Без позиции",
+          "pe": "5.6",
+          "pb": "-1.5",
+          "ev_ebitda": "2.9"
+        },
+        "RTKMP": {
+          "name": "Ростелеком ап",
+          "target_level": "40",
+          "portfolio_status": "Без позиции",
+          "pe": "12.7",
+          "pb": "-8.6",
+          "ev_ebitda": "2.0"
+        },
+        "MDMG": {
+          "name": "Мать и Дитя",
+          "target_level": "1200",
+          "portfolio_status": "Капсула",
+          "pe": "8.4",
+          "pb": "3.4",
+          "ev_ebitda": "6.6"
+        },
+        "OZPH": {
+          "name": "Озон Фарма",
+          "target_level": "42",
+          "portfolio_status": "Lite",
+          "pe": "6.3",
+          "pb": "1.3",
+          "ev_ebitda": "4.6"
+        },
+        "LSNGP": {
+          "name": "Ленэнерго ап",
+          "target_level": "305",
+          "portfolio_status": "Lite",
+          "pe": "3.4",
+          "pb": "0.5",
+          "ev_ebitda": "1.3"
+        },
+        "MRKP": {
+          "name": "Россети ЦП",
+          "target_level": "0.5",
+          "portfolio_status": "Без позиции",
+          "pe": "2.2",
+          "pb": "0.5",
+          "ev_ebitda": "1.1"
+        }
+      }
+    },
+    "it_sector": {
+      "sheet_name_in_workbook": "IT-сектор",
+      "date_in_source": "2026-05-26",
+      "companies": {
+        "YDEX": {
+          "name": "Яндекс",
+          "profile": "IT-экосистема",
+          "revenue_2025": "31 %",
+          "profit_2025": "x7",
+          "pe": 22.4,
+          "ps": "1,2",
+          "ev_ebitda": 6.5,
+          "nd_ebitda": 0.1,
+          "dividends": "4,5 %",
+          "highlights": "- Лучшая экосистема страны\n- Дивиденды"
+        },
+        "OZON": {
+          "name": "Ozon",
+          "profile": "Маркетплейс",
+          "revenue_2025": "63 %",
+          "profit_2025": "убыток",
+          "pe": "отр.",
+          "ps": "0,8",
+          "ev_ebitda": 3.8,
+          "nd_ebitda": 2.5,
+          "dividends": "5,1 %",
+          "highlights": "- Финтех\n- Улучшение рентабельности"
+        },
+        "POSI": {
+          "name": "Группа Позитив",
+          "profile": "Кибербезопасность",
+          "revenue_2025": "26 %",
+          "profit_2025": "97 %",
+          "pe": 8.1,
+          "ps": "2,2",
+          "ev_ebitda": 5.6,
+          "nd_ebitda": 0.5,
+          "dividends": "2,7 %",
+          "highlights": "- Риск возврата конкурентов\n- Проблемы масштабируемости"
+        },
+        "HEAD": {
+          "name": "HeadHunter",
+          "profile": "Интернет-сервис",
+          "revenue_2025": "4 %",
+          "profit_2025": "-25 %",
+          "pe": 8.7,
+          "ps": "3,3",
+          "ev_ebitda": 5.4,
+          "nd_ebitda": "отр.",
+          "dividends": "15,0 %",
+          "highlights": "- Снижение рентабельности\n- Дивиденды"
+        },
+        "VSEH": {
+          "name": "ВсеИнструменты",
+          "profile": "Маркетплейс",
+          "revenue_2025": "8 %",
+          "profit_2025": "x5",
+          "pe": 10.7,
+          "ps": "0,2",
+          "ev_ebitda": 2.8,
+          "nd_ebitda": 0.8,
+          "dividends": "5,6 %",
+          "highlights": "- Конкуренция\n- Высокий долг"
+        },
+        "ASTR": {
+          "name": "Астра",
+          "profile": "ОС Астра Linux",
+          "revenue_2025": "19 %",
+          "profit_2025": "0,2 %",
+          "pe": 10.2,
+          "ps": "2,9",
+          "ev_ebitda": 7.4,
+          "nd_ebitda": 0.3,
+          "dividends": "1,8 %",
+          "highlights": "- Риск возврата конкурентов\n- Проблемы масштабируемости"
+        },
+        "VKCO": {
+          "name": "VK Group",
+          "profile": "IT-экосистема",
+          "revenue_2025": "8 %",
+          "profit_2025": "убыток",
+          "pe": "отр.",
+          "ps": "0,9",
+          "ev_ebitda": 9.6,
+          "nd_ebitda": 3.6,
+          "dividends": "нет",
+          "highlights": "- Финансовые переоценки\n- Лобби властей"
+        },
+        "SOFL": {
+          "name": "Softline",
+          "profile": "Разработка ПО",
+          "revenue_2025": "-20 %",
+          "profit_2025": "-50 %",
+          "pe": 17.1,
+          "ps": "0,3",
+          "ev_ebitda": 5.1,
+          "nd_ebitda": 3.6,
+          "dividends": "нет",
+          "highlights": "- IPO Фабрики\n- Допэмиссии"
+        },
+        "IVAT": {
+          "name": "IVA",
+          "profile": "ПО для ВКС",
+          "revenue_2025": "-3 %",
+          "profit_2025": "-25 %",
+          "pe": 8.7,
+          "ps": "3,9",
+          "ev_ebitda": 5.9,
+          "nd_ebitda": 0.3,
+          "dividends": "нет",
+          "highlights": "- Конкуренция\n- Free Float 11%"
+        },
+        "DIAS": {
+          "name": "Диасофт",
+          "profile": "ПО для финсектора",
+          "revenue_2025": "1 %",
+          "profit_2025": "-29 %",
+          "pe": 8.3,
+          "ps": "1,5",
+          "ev_ebitda": 6.1,
+          "nd_ebitda": 0.1,
+          "dividends": "9,4 %",
+          "highlights": "- Низкие темпы роста\n- Конкуренция"
+        },
+        "DATA": {
+          "name": "Аренадата",
+          "profile": "ПО для СУБД",
+          "revenue_2025": "45 %",
+          "profit_2025": "53 %",
+          "pe": 7.8,
+          "ps": "2,4",
+          "ev_ebitda": 6.1,
+          "nd_ebitda": "отр.",
+          "dividends": "6,0 %",
+          "highlights": "- Перспективное направление\n- Контрольный пакет?"
+        },
+        "CIAN": {
+          "name": "ЦИАН",
+          "profile": "Интернет-сервис",
+          "revenue_2025": "17 %",
+          "profit_2025": "16 %",
+          "pe": 18.5,
+          "ps": "3,2",
+          "ev_ebitda": 12.0,
+          "nd_ebitda": "отр.",
+          "dividends": "8,4 %",
+          "highlights": "- Кризис строительной отрасли\n- Дорого по мультипликаторам"
+        },
+        "ELMT": {
+          "name": "Элемент",
+          "profile": "Полупроводники",
+          "revenue_2025": "-12 %",
+          "profit_2025": "убыток",
+          "pe": "отр.",
+          "ps": 1.6,
+          "ev_ebitda": 14.9,
+          "nd_ebitda": 2.7,
+          "dividends": "нет",
+          "highlights": "- Востребованная технология\n- Покупка Сбером"
+        },
+        "BAZA": {
+          "name": "Базис*",
+          "profile": "Облачное ПО",
+          "revenue_2025": "37 %",
+          "profit_2025": "9 %",
+          "pe": 9.1,
+          "ps": 3.2,
+          "ev_ebitda": 5.6,
+          "nd_ebitda": "отр.",
+          "dividends": "нет",
+          "highlights": "- Перспективное направление\n- Free Float 17%"
+        },
+        "BTBR": {
+          "name": "В2В-РТС*",
+          "profile": "ПО для тендеров",
+          "revenue_2025": "11 %",
+          "profit_2025": "6 %",
+          "pe": 6.3,
+          "ps": 2.9,
+          "ev_ebitda": 5.4,
+          "nd_ebitda": "отр.",
+          "dividends": "нет",
+          "highlights": "- Устойчивый бизнес\n- Free Float 11,5%"
+        }
+      }
+    },
+    "fin_stability_2025": {
+      "sheet_name_in_workbook": "Фин устойчивость",
+      "date_in_source": "2025 (без точного дня)",
+      "companies": {
+        "bond:Балтийский лизинг": {
+          "name": "Балт лизинг*",
+          "oper_profit": 10.2,
+          "ocf": -3.5,
+          "ebitda": 34.5,
+          "profit": "2,2 (-56%)",
+          "pct_expenses": 32.0,
+          "icr": 1.1,
+          "net_debt": 153.0,
+          "nd_ebitda": 4.4,
+          "scenario": "Умеренно-негативный"
+        },
+        "MVID": {
+          "name": "М.Видео",
+          "oper_profit": -30.0,
+          "ocf": -22.0,
+          "ebitda": -31.0,
+          "profit": "-64,0 (x3)",
+          "pct_expenses": 36.4,
+          "icr": -0.6,
+          "net_debt": 207.0,
+          "nd_ebitda": -6.7,
+          "scenario": "Негативный"
+        },
+        "RTKM": {
+          "name": "Ростелеком",
+          "oper_profit": 149.0,
+          "ocf": 162.0,
+          "ebitda": 331.0,
+          "profit": "18,7 (-30%)",
+          "pct_expenses": 128.0,
+          "icr": 1.3,
+          "net_debt": 714.0,
+          "nd_ebitda": 2.2,
+          "scenario": "Умеренно-позитивный"
+        },
+        "WUSH": {
+          "name": "Whoosh*",
+          "oper_profit": 0.8,
+          "ocf": 4.2,
+          "ebitda": 3.5,
+          "profit": "-2,3 (прибыль)",
+          "pct_expenses": 2.5,
+          "icr": 1.7,
+          "net_debt": 11.9,
+          "nd_ebitda": 3.4,
+          "scenario": "Умеренно-негативный"
+        },
+        "GCHE": {
+          "name": "Черкизово",
+          "oper_profit": 50.0,
+          "ocf": 53.0,
+          "ebitda": 67.3,
+          "profit": "30 (+50%)",
+          "pct_expenses": 21.8,
+          "icr": 2.4,
+          "net_debt": 140.0,
+          "nd_ebitda": 2.1,
+          "scenario": "Позитивный"
+        },
+        "SGZH": {
+          "name": "Сегежа",
+          "oper_profit": -51.0,
+          "ocf": -6.0,
+          "ebitda": -46.0,
+          "profit": "-88,3 (x4)",
+          "pct_expenses": 20.0,
+          "icr": -0.3,
+          "net_debt": 79.0,
+          "nd_ebitda": -1.7,
+          "scenario": "Негативный"
+        },
+        "MTSS": {
+          "name": "МТС",
+          "oper_profit": 155.0,
+          "ocf": 274.0,
+          "ebitda": 314.0,
+          "profit": "38,6 (-25%)",
+          "pct_expenses": 143.0,
+          "icr": 1.9,
+          "net_debt": 750.0,
+          "nd_ebitda": 2.4,
+          "scenario": "Позитивный"
+        },
+        "MTLR": {
+          "name": "Мечел",
+          "oper_profit": -33.0,
+          "ocf": 80.0,
+          "ebitda": -10.5,
+          "profit": "-80 (x2)",
+          "pct_expenses": 56.5,
+          "icr": 1.4,
+          "net_debt": 257.0,
+          "nd_ebitda": -24.5,
+          "scenario": "Умеренно-негативный"
+        },
+        "KMAZ": {
+          "name": "КАМАЗ",
+          "oper_profit": -17.0,
+          "ocf": 47.3,
+          "ebitda": -4.6,
+          "profit": "-43 (прибыль)",
+          "pct_expenses": 38.0,
+          "icr": 1.2,
+          "net_debt": 247.0,
+          "nd_ebitda": -53.7,
+          "scenario": "Умеренно-негативный"
+        },
+        "LENT": {
+          "name": "Лента",
+          "oper_profit": 69.8,
+          "ocf": 81.1,
+          "ebitda": 83.7,
+          "profit": "35 (+55%)",
+          "pct_expenses": 13.2,
+          "icr": 6.1,
+          "net_debt": 170.0,
+          "nd_ebitda": 2.0,
+          "scenario": "Позитивный"
+        },
+        "MGNT": {
+          "name": "Магнит",
+          "oper_profit": 133.0,
+          "ocf": 45.0,
+          "ebitda": 169.0,
+          "profit": "-31 (прибыль)",
+          "pct_expenses": 100.0,
+          "icr": 0.5,
+          "net_debt": 501.0,
+          "nd_ebitda": 3.0,
+          "scenario": "Негативный"
+        },
+        "VKCO": {
+          "name": "VK Group",
+          "oper_profit": 21.4,
+          "ocf": 28.3,
+          "ebitda": 34.2,
+          "profit": "-25 (-4x)",
+          "pct_expenses": 25.0,
+          "icr": 1.1,
+          "net_debt": 82.3,
+          "nd_ebitda": 2.4,
+          "scenario": "Негативный"
+        },
+        "bond:РЖД": {
+          "name": "РЖД",
+          "oper_profit": 545.0,
+          "ocf": 830.0,
+          "ebitda": "1 060,0",
+          "profit": "2,3 (убыток)",
+          "pct_expenses": 519.0,
+          "icr": 1.6,
+          "net_debt": "3 330,0",
+          "nd_ebitda": 3.1,
+          "scenario": "Умеренно-негативный"
+        },
+        "MGKL": {
+          "name": "МГКЛ",
+          "oper_profit": 1.1,
+          "ocf": 2.5,
+          "ebitda": 0.9,
+          "profit": "0,7 (+84%)",
+          "pct_expenses": 1.0,
+          "icr": 2.5,
+          "net_debt": -5.0,
+          "nd_ebitda": -5.6,
+          "scenario": "Умеренно-позитивно"
+        },
+        "EUTR": {
+          "name": "Евротранс",
+          "oper_profit": 18.6,
+          "ocf": 7.8,
+          "ebitda": 20.4,
+          "profit": "4,8 (-12,7%)",
+          "pct_expenses": 11.9,
+          "icr": 0.7,
+          "net_debt": 26.3,
+          "nd_ebitda": 1.3,
+          "scenario": "Умеренно-негативный"
+        },
+        "PHOR": {
+          "name": "Фосагро",
+          "oper_profit": 136.0,
+          "ocf": 93.0,
+          "ebitda": 176.0,
+          "profit": "103 (+3%)",
+          "pct_expenses": 21.7,
+          "icr": 4.3,
+          "net_debt": 314.0,
+          "nd_ebitda": 1.8,
+          "scenario": "Позитивный"
+        },
+        "RAGR": {
+          "name": "Русагро",
+          "oper_profit": 37.3,
+          "ocf": 18.5,
+          "ebitda": 54.0,
+          "profit": "20 (-x2)",
+          "pct_expenses": 17.4,
+          "icr": 1.1,
+          "net_debt": 193.0,
+          "nd_ebitda": 3.6,
+          "scenario": "Умеренно-негативный"
+        },
+        "SELG": {
+          "name": "Селигдар",
+          "oper_profit": 19.9,
+          "ocf": 18.4,
+          "ebitda": 36.3,
+          "profit": "-10 (+21%)",
+          "pct_expenses": 16.0,
+          "icr": 1.2,
+          "net_debt": 144.0,
+          "nd_ebitda": 4.0,
+          "scenario": "Умеренно-негативный"
+        },
+        "HYDR": {
+          "name": "Русгидро",
+          "oper_profit": 216.6,
+          "ocf": 157.0,
+          "ebitda": 268.0,
+          "profit": "117 (убыток)",
+          "pct_expenses": 69.0,
+          "icr": 2.3,
+          "net_debt": 706.0,
+          "nd_ebitda": 2.6,
+          "scenario": "Умеренно-негативный"
+        },
+        "ВИРУ": {
+          "name": "ВИРУ",
+          "oper_profit": 10.6,
+          "ocf": 23.5,
+          "ebitda": 16.8,
+          "profit": "3,4 (x5)",
+          "pct_expenses": 7.1,
+          "icr": 3.3,
+          "net_debt": 13.3,
+          "nd_ebitda": 0.8,
+          "scenario": "Позитивный"
+        },
+        "RUAL": {
+          "name": "Русал",
+          "oper_profit": 10.0,
+          "ocf": 140.0,
+          "ebitda": 117.0,
+          "profit": "-36 (прибыль)",
+          "pct_expenses": 116.0,
+          "icr": 1.2,
+          "net_debt": 647.0,
+          "nd_ebitda": 5.5,
+          "scenario": "Умеренно-негативный"
+        },
+        "AQUA": {
+          "name": "Инарктика",
+          "oper_profit": 0.0,
+          "ocf": 2.7,
+          "ebitda": 5.3,
+          "profit": "-2,2 (прибыль)",
+          "pct_expenses": 3.2,
+          "icr": 0.8,
+          "net_debt": 13.7,
+          "nd_ebitda": 2.6,
+          "scenario": "Негативный"
+        },
+        "DELI": {
+          "name": "Делимобиль",
+          "oper_profit": 1.0,
+          "ocf": 6.2,
+          "ebitda": 6.2,
+          "profit": "-3,7 (прибыль)",
+          "pct_expenses": 7.0,
+          "icr": 0.9,
+          "net_debt": 30.0,
+          "nd_ebitda": 4.8,
+          "scenario": "Умеренно-негативный"
+        },
+        "SOFL": {
+          "name": "Софтлайн",
+          "oper_profit": 4.0,
+          "ocf": 1.8,
+          "ebitda": 8.0,
+          "profit": "0,3 (-x12)",
+          "pct_expenses": 5.0,
+          "icr": 0.4,
+          "net_debt": 16.3,
+          "nd_ebitda": 2.0,
+          "scenario": "Умеренно-негативный"
+        },
+        "AFKS": {
+          "name": "Система",
+          "oper_profit": 134.0,
+          "ocf": 117.0,
+          "ebitda": 306.0,
+          "profit": "-222 (x10)",
+          "pct_expenses": 295.0,
+          "icr": 0.4,
+          "net_debt": "1 434,0",
+          "nd_ebitda": 4.7,
+          "scenario": "Умеренно-негативный"
+        },
+        "TRMK": {
+          "name": "ТМК",
+          "oper_profit": 28.7,
+          "ocf": 19.1,
+          "ebitda": 74.7,
+          "profit": "-21 (-12%)",
+          "pct_expenses": 69.5,
+          "icr": 0.3,
+          "net_debt": 295.0,
+          "nd_ebitda": 3.9,
+          "scenario": "Негативный"
+        },
+        "BELU": {
+          "name": "Новабев",
+          "oper_profit": 14.1,
+          "ocf": 12.3,
+          "ebitda": 21.2,
+          "profit": "5,1 (+11%)",
+          "pct_expenses": 7.3,
+          "icr": 1.7,
+          "net_debt": 19.3,
+          "nd_ebitda": 0.9,
+          "scenario": "Позитивный"
+        }
+      }
+    },
+    "zpif_real_estate": {
+      "sheet_name_in_workbook": "ЗПИФн",
+      "date_in_source": "2025-08-27",
+      "funds": {
+        "1": {
+          "name": "Рентал ПРО",
+          "isin": "RU000A108157",
+          "uk": "А-класс",
+          "sostav": "Комбо",
+          "dostup": "Квал",
+          "div_yield": 0.12,
+          "growth_ytd": 0.03,
+          "total_return": 0.15,
+          "period_months": "12",
+          "status": "куплены",
+          "risk": "Средний"
+        },
+        "2": {
+          "name": "Парус Красноярск",
+          "isin": "RU000A104172",
+          "uk": "Парус",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.12,
+          "growth_ytd": 0.003,
+          "total_return": 0.123,
+          "period_months": "12",
+          "status": "нет",
+          "risk": "Низкий"
+        },
+        "3": {
+          "name": "Парус ОЗН",
+          "isin": "RU000A102171",
+          "uk": "Парус",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.102,
+          "growth_ytd": 0.014,
+          "total_return": 0.116,
+          "period_months": "12",
+          "status": "нет",
+          "risk": "Выскоий"
+        },
+        "4": {
+          "name": "Парус Нордвей",
+          "isin": "RU000A104KU3",
+          "uk": "Парус",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.12,
+          "growth_ytd": 0.1,
+          "total_return": 0.22,
+          "period_months": "12",
+          "status": "вотчлист",
+          "risk": "Средний"
+        },
+        "5": {
+          "name": "Парус Логистика",
+          "isin": "RU000A105328",
+          "uk": "Парус",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.132,
+          "growth_ytd": 0.03,
+          "total_return": 0.162,
+          "period_months": "12",
+          "status": "куплены",
+          "risk": "Средний"
+        },
+        "6": {
+          "name": "Парус СБЛ",
+          "isin": "RU000A104172",
+          "uk": "Парус",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.106,
+          "growth_ytd": -0.08,
+          "total_return": 0.026,
+          "period_months": "12",
+          "status": "нет",
+          "risk": "Высокий"
+        },
+        "7": {
+          "name": "Парус Макс",
+          "isin": "RU000A108VR7",
+          "uk": "Парус",
+          "sostav": "Комбо",
+          "dostup": "Квал",
+          "div_yield": 0.0,
+          "growth_ytd": 0.17,
+          "total_return": 0.17,
+          "period_months": "0",
+          "status": "нет",
+          "risk": "Низкий"
+        },
+        "8": {
+          "name": "РД",
+          "isin": "RU000A102N77",
+          "uk": "ВИМ",
+          "sostav": "Комбо",
+          "dostup": "Неквал",
+          "div_yield": 0.112,
+          "growth_ytd": 0.29,
+          "total_return": 0.402,
+          "period_months": "4",
+          "status": "куплены",
+          "risk": "Средний"
+        },
+        "10": {
+          "name": "Рентный доход ПРО",
+          "isin": "RU000A103B62",
+          "uk": "ВИМ",
+          "sostav": "Комбо",
+          "dostup": "Квал",
+          "div_yield": 0.1,
+          "growth_ytd": 0.37,
+          "total_return": 0.47,
+          "period_months": "4",
+          "status": "нет",
+          "risk": "Средний"
+        },
+        "12": {
+          "name": "Современный 7",
+          "isin": "RU000A1034U7",
+          "uk": "СФН",
+          "sostav": "Склады",
+          "dostup": "Неквал",
+          "div_yield": 0.124,
+          "growth_ytd": 0.22,
+          "total_return": 0.344,
+          "period_months": "4",
+          "status": "куплены",
+          "risk": "Низкий"
+        },
+        "13": {
+          "name": "Арендный бизнес-3",
+          "isin": "RU000A0ZZZ5R2",
+          "uk": "СФН",
+          "sostav": "Комбо",
+          "dostup": "Квал",
+          "div_yield": 0.134,
+          "growth_ytd": 0.21,
+          "total_return": 0.344,
+          "period_months": "4",
+          "status": "нет",
+          "risk": "Высокий"
+        },
+        "14": {
+          "name": "Комм. недвижимость",
+          "isin": "RU000A104YX8",
+          "uk": "СФН",
+          "sostav": "Склады",
+          "dostup": "Квал",
+          "div_yield": 0.141,
+          "growth_ytd": 0.04,
+          "total_return": 0.181,
+          "period_months": "4",
+          "status": "вотчлист",
+          "risk": "Средний"
+        }
+      }
+    }
+  }
+}

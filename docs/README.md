@@ -15,6 +15,7 @@
 |---|---|
 | [prompts/daily_task_prompt.md](prompts/daily_task_prompt.md) | Ежедневный радар (будни, утро) |
 | [prompts/portfolio_task_prompt.md](prompts/portfolio_task_prompt.md) | Модельный портфель (еженедельно + по запросу) |
+| [prompts/external_sources_refresh_prompt.md](prompts/external_sources_refresh_prompt.md) | «Запусти сбор данных» — переснять внешние табличные источники и обновить карточки в asset_dossiers.md (по запросу, ~раз в неделю) |
 
 ### База знаний
 | Документ | Что внутри |
