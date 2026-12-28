@@ -8,321 +8,306 @@
   "tabs": {
     "main_39_companies": {
       "sheet_name_in_workbook": "🇷🇺 Рынок РФ",
-      "target_date_in_source": "13.10 (год не указан, считаем 2026)",
+      "target_date_in_source": "28.12.2026 (явно указано в заголовке; прежняя версия была датирована 13.10)",
       "companies": {
         "GAZP": {
           "name": "Газпром",
-          "target_level": "96",
+          "target_level": 83,
           "portfolio_status": "Капсула",
-          "pe": "1.3",
-          "pb": "0.1",
-          "ev_ebitda": "2.4"
+          "pe": 1.3,
+          "pb": 0.1,
+          "ev_ebitda": 2.4
         },
         "NVTK": {
           "name": "НОВАТЭК",
-          "target_level": "1000",
+          "target_level": 800,
           "portfolio_status": "Капсула",
-          "pe": "15.8",
-          "pb": "1.0",
-          "ev_ebitda": "3.4"
+          "pe": 15.7,
+          "pb": 1,
+          "ev_ebitda": 3.3
         },
         "LKOH": {
           "name": "Лукойл",
-          "target_level": "5500",
+          "target_level": 4800,
           "portfolio_status": "Без позиции",
-          "pe": "8.2",
-          "pb": "1.0",
-          "ev_ebitda": "2.5"
+          "pe": 8.2,
+          "pb": 1,
+          "ev_ebitda": 2.5
         },
         "SIBN": {
           "name": "Газпромнефть",
-          "target_level": "560",
-          "portfolio_status": "Без позиции",
-          "pe": "4.5",
-          "pb": "0.8",
-          "ev_ebitda": "2.2"
+          "target_level": 450,
+          "portfolio_status": "Капсула",
+          "pe": 4.4,
+          "pb": 0.8,
+          "ev_ebitda": 2.1
         },
         "ROSN": {
           "name": "Роснефть",
-          "target_level": "340",
-          "portfolio_status": "Капсула",
-          "pe": "6.8",
-          "pb": "0.3",
-          "ev_ebitda": "1.2"
+          "target_level": 275,
+          "portfolio_status": "Без позиции",
+          "pe": 6.8,
+          "pb": 0.3,
+          "ev_ebitda": 1.2
         },
         "TATN": {
           "name": "Татнефть",
-          "target_level": "600",
+          "target_level": 480,
           "portfolio_status": "Lite",
-          "pe": "4.9",
-          "pb": "0.9",
-          "ev_ebitda": "2.6"
+          "pe": 4.8,
+          "pb": 0.9,
+          "ev_ebitda": 2.6
         },
         "SNGSP": {
           "name": "Сургнфгз ап",
-          "target_level": "37",
+          "target_level": 37,
           "portfolio_status": "Lite",
-          "pe": "0.6",
-          "pb": "0.1",
+          "pe": 0.6,
+          "pb": 0.1,
           "ev_ebitda": "–"
         },
         "GMKN": {
           "name": "ГМК Норникель",
-          "target_level": "106",
+          "target_level": 100,
           "portfolio_status": "Без позиции",
-          "pe": "7.1",
-          "pb": "1.6",
-          "ev_ebitda": "4.1"
+          "pe": 7.2,
+          "pb": 1.6,
+          "ev_ebitda": 4.2
         },
         "CHMF": {
           "name": "Северсталь",
-          "target_level": "640",
+          "target_level": 510,
           "portfolio_status": "Капсула и Lite",
-          "pe": "304.7",
-          "pb": "0.9",
-          "ev_ebitda": "4.9"
+          "pe": 303.6,
+          "pb": 0.9,
+          "ev_ebitda": 4.9
         },
         "MAGN": {
           "name": "ММК",
-          "target_level": "20",
+          "target_level": 16,
           "portfolio_status": "Без позиции",
-          "pe": "-5.3",
-          "pb": "0.3",
-          "ev_ebitda": "1.9"
+          "pe": -5.3,
+          "pb": 0.3,
+          "ev_ebitda": 1.9
         },
         "ALRS": {
           "name": "АЛРОСА",
-          "target_level": "18",
+          "target_level": 17,
           "portfolio_status": "Lite",
-          "pe": "-10.1",
-          "pb": "0.4",
-          "ev_ebitda": "7.2"
+          "pe": -10,
+          "pb": 0.4,
+          "ev_ebitda": 7.2
         },
         "PLZL": {
           "name": "Полюс золото",
-          "target_level": "1000",
+          "target_level": 700,
           "portfolio_status": "Без позиции",
-          "pe": "5.5",
-          "pb": "4.4",
-          "ev_ebitda": "6.9"
+          "pe": 5.4,
+          "pb": 4.3,
+          "ev_ebitda": 6.8
         },
         "RUAL": {
           "name": "Русал",
-          "target_level": "22",
+          "target_level": 20,
           "portfolio_status": "Lite",
-          "pe": "-9.5",
-          "pb": "0.4",
-          "ev_ebitda": "8.6"
+          "pe": -9.4,
+          "pb": 0.4,
+          "ev_ebitda": 8.6
         },
         "SBERP": {
           "name": "Сбербанк ап",
-          "target_level": "250",
+          "target_level": 250,
           "portfolio_status": "Капсула и Lite",
-          "pe": "3.2",
-          "pb": "Загрузка...",
-          "ev_ebitda": "0.1"
+          "pe": 3.2,
+          "pb": 0.1,
+          "ev_ebitda": 0.1
         },
         "T": {
           "name": "Тинькофф",
-          "target_level": "250",
+          "target_level": 250,
           "portfolio_status": "Lite",
-          "pe": "3.5",
-          "pb": "0.1",
-          "ev_ebitda": "0.1"
+          "pe": "Загрузка...",
+          "pb": 0.1,
+          "ev_ebitda": 0.1
         },
         "BSPB": {
           "name": "СПб Банк",
-          "target_level": "230",
+          "target_level": 220,
           "portfolio_status": "Без позиции",
-          "pe": "3.7",
-          "pb": "0.1",
-          "ev_ebitda": "0.2"
+          "pe": 3.7,
+          "pb": 0.1,
+          "ev_ebitda": 0.2
         },
         "MOEX": {
           "name": "Мосбиржа",
-          "target_level": "140",
+          "target_level": 140,
           "portfolio_status": "Капсула и Lite",
-          "pe": "5.5",
-          "pb": "1.6",
-          "ev_ebitda": "3.8"
-        },
-        "AFKS": {
-          "name": "АФК Система",
-          "target_level": "7",
-          "portfolio_status": "Капсула",
-          "pe": "-0.4",
-          "pb": "-0.1",
-          "ev_ebitda": "3.6"
+          "pe": 5.5,
+          "pb": 1.6,
+          "ev_ebitda": 3.8
         },
         "RENI": {
           "name": "Ренессанс",
-          "target_level": "66",
+          "target_level": 57,
           "portfolio_status": "Без позиции",
-          "pe": "6.3",
-          "pb": "0.6",
+          "pe": 6.3,
+          "pb": 0.6,
           "ev_ebitda": "–"
         },
         "YDEX": {
           "name": "Яндекс",
-          "target_level": "3200",
+          "target_level": 3000,
           "portfolio_status": "Капсула",
-          "pe": "7.0",
-          "pb": "5.7",
-          "ev_ebitda": "4.3"
+          "pe": 7,
+          "pb": 5.7,
+          "ev_ebitda": 4.3
         },
         "OZON": {
           "name": "OZON",
-          "target_level": "3000",
+          "target_level": 3000,
           "portfolio_status": "Без позиции",
-          "pe": "34.0",
-          "pb": "-4.5",
-          "ev_ebitda": "3.5"
+          "pe": 34.1,
+          "pb": -4.5,
+          "ev_ebitda": 3.5
         },
         "HEAD": {
           "name": "HeadHunter",
-          "target_level": "2450",
+          "target_level": 2200,
           "portfolio_status": "Lite",
-          "pe": "5.8",
-          "pb": "-4.8",
-          "ev_ebitda": "5.2"
+          "pe": 5.8,
+          "pb": -4.8,
+          "ev_ebitda": 5.2
         },
         "DATA": {
           "name": "Аренадата",
-          "target_level": "90",
+          "target_level": 78,
           "portfolio_status": "Lite",
-          "pe": "5.8",
+          "pe": "Загрузка...",
           "pb": "–",
-          "ev_ebitda": "4.6"
+          "ev_ebitda": 4.6
+        },
+        "POSI": {
+          "name": "Позитив",
+          "target_level": 1100,
+          "portfolio_status": "Без позиции",
+          "pe": null,
+          "pb": null,
+          "ev_ebitda": null
         },
         "BTBR": {
           "name": "B2B-РТС",
-          "target_level": "113",
+          "target_level": 113,
           "portfolio_status": "Lite",
-          "pe": "5.5",
-          "pb": "39.3",
-          "ev_ebitda": "5.0"
+          "pe": 5.5,
+          "pb": 39.1,
+          "ev_ebitda": 5
         },
         "TRNFP": {
           "name": "Транснефть ап",
-          "target_level": "1000",
+          "target_level": 880,
           "portfolio_status": "Lite",
           "pe": "#N/A",
           "pb": "#N/A",
           "ev_ebitda": "#N/A"
         },
-        "NMTP": {
-          "name": "НМТП",
-          "target_level": "6.4",
-          "portfolio_status": "Lite",
-          "pe": "3.2",
-          "pb": "0.7",
-          "ev_ebitda": "Загрузка..."
-        },
-        "RAGR": {
-          "name": "РусАгро",
-          "target_level": "67",
-          "portfolio_status": "Без позиции",
-          "pe": "5.0",
-          "pb": "0.3",
-          "ev_ebitda": "3.9"
-        },
         "GCHE": {
           "name": "Черкизово",
-          "target_level": "3100",
+          "target_level": 3100,
           "portfolio_status": "Без позиции",
-          "pe": "4.4",
+          "pe": 4.4,
           "pb": "–",
-          "ev_ebitda": "2.2"
+          "ev_ebitda": 2.2
         },
         "X5": {
           "name": "X5 Group",
-          "target_level": "1900",
+          "target_level": 1800,
           "portfolio_status": "Капсула",
-          "pe": "6.3",
-          "pb": "-4.9",
-          "ev_ebitda": "2.8"
+          "pe": 6.3,
+          "pb": -4.9,
+          "ev_ebitda": 2.8
         },
         "LENT": {
           "name": "Лента",
-          "target_level": "1550",
+          "target_level": 1600,
           "portfolio_status": "Без позиции",
-          "pe": "6.5",
+          "pe": 6.5,
           "pb": "–",
-          "ev_ebitda": "3.9"
+          "ev_ebitda": 3.9
         },
         "BELU": {
           "name": "Белуга",
-          "target_level": "240",
+          "target_level": 220,
           "portfolio_status": "Lite",
-          "pe": "7.1",
-          "pb": "4.1",
-          "ev_ebitda": "3.5"
+          "pe": 7.1,
+          "pb": 4.1,
+          "ev_ebitda": "#N/A"
         },
         "PHOR": {
           "name": "Фосагро",
-          "target_level": "5000",
+          "target_level": 4400,
           "portfolio_status": "Капсула",
-          "pe": "13.8",
-          "pb": "2.3",
-          "ev_ebitda": "7.8"
+          "pe": 13.7,
+          "pb": 2.3,
+          "ev_ebitda": 7.8
         },
         "AKRN": {
           "name": "Акрон",
-          "target_level": "16000",
+          "target_level": 14000,
           "portfolio_status": "Lite",
-          "pe": "12.2",
-          "pb": "2.2",
-          "ev_ebitda": "6.9"
+          "pe": 12.2,
+          "pb": 2.2,
+          "ev_ebitda": 6.8
         },
         "MTSS": {
           "name": "МТС",
-          "target_level": "160",
+          "target_level": 160,
           "portfolio_status": "Без позиции",
-          "pe": "5.6",
-          "pb": "-1.5",
-          "ev_ebitda": "2.9"
+          "pe": 5.6,
+          "pb": -1.5,
+          "ev_ebitda": 2.9
         },
         "RTKMP": {
           "name": "Ростелеком ап",
-          "target_level": "40",
+          "target_level": 36,
           "portfolio_status": "Без позиции",
-          "pe": "12.7",
-          "pb": "-8.6",
-          "ev_ebitda": "2.0"
+          "pe": 12.6,
+          "pb": -8.5,
+          "ev_ebitda": 2
         },
         "MDMG": {
           "name": "Мать и Дитя",
-          "target_level": "1200",
+          "target_level": 1120,
           "portfolio_status": "Капсула",
-          "pe": "8.4",
-          "pb": "3.4",
-          "ev_ebitda": "6.6"
+          "pe": 8.4,
+          "pb": 3.4,
+          "ev_ebitda": 6.5
         },
         "OZPH": {
           "name": "Озон Фарма",
-          "target_level": "42",
+          "target_level": 36,
           "portfolio_status": "Lite",
-          "pe": "6.3",
-          "pb": "1.3",
-          "ev_ebitda": "4.6"
+          "pe": 6.2,
+          "pb": 1.3,
+          "ev_ebitda": 4.6
         },
         "LSNGP": {
           "name": "Ленэнерго ап",
-          "target_level": "305",
+          "target_level": 305,
           "portfolio_status": "Lite",
-          "pe": "3.4",
-          "pb": "0.5",
-          "ev_ebitda": "1.3"
+          "pe": 3.4,
+          "pb": 0.5,
+          "ev_ebitda": 1.3
         },
         "MRKP": {
           "name": "Россети ЦП",
-          "target_level": "0.5",
+          "target_level": 0.5,
           "portfolio_status": "Без позиции",
-          "pe": "2.2",
-          "pb": "0.5",
-          "ev_ebitda": "1.1"
+          "pe": 2.2,
+          "pb": 0.5,
+          "ev_ebitda": 1.1
         }
-      }
+      },
+      "note_28_12": "Обновлено файлом от заказчика 28.12.2026 (не по публичной ссылке — та показывала устаревшую версию). Удалены из таблицы: AFKS, NMTP, RAGR. Добавлен: POSI (Positive Technologies), мультипликаторы автором ещё не заполнены."
     },
     "it_sector": {
       "sheet_name_in_workbook": "IT-сектор",
@@ -1002,5 +987,6 @@
         }
       }
     }
-  }
+  },
+  "delivery_method": "файлом от заказчика (не по публичной ссылке — она показывает устаревшую версию, см. note_28_12 выше)"
 }
