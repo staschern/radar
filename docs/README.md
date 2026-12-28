@@ -36,6 +36,7 @@
 | [knowledge/if_plus_bond_strategy_2027.md](knowledge/if_plus_bond_strategy_2027.md) | IF+: облигационная стратегия на 2027 год (1-я из 3 частей годовой стратегии) — входной материал к январской стратегической сессии |
 | [knowledge/if_plus_equity_strategy_2027.md](knowledge/if_plus_equity_strategy_2027.md) | IF+: стратегия по акциям на 2027 год (2-я из 3 частей годовой стратегии) — входной материал к январской стратегической сессии |
 | [knowledge/if_plus_crypto_strategy_2027.md](knowledge/if_plus_crypto_strategy_2027.md) | IF+: криптостратегия на 2027 год (3-я из 3 частей годовой стратегии) — с 25.12.2026 действующий ориентир крипто-блока радара (заменил `crypto_if_strategy_q4_2026.md`, который сохранён в архиве) |
+| [knowledge/if_plus_general_strategy_2027.md](knowledge/if_plus_general_strategy_2027.md) | IF+: «Общая стратегия инвестора» на 2027 год (сводный документ 4 авторов) — новый макропрогноз (Попов, 17.12.2026); облигации/акции дублируют уже заархивированные отдельные файлы; крипто-раздела нет |
 | [knowledge/analyst_scorecard.md](knowledge/analyst_scorecard.md) | Учёт исходов идей: что у кого сбылось |
 | [knowledge/ideas_backlog.md](knowledge/ideas_backlog.md) | Идеи и улучшения вне текущего ТЗ |
 | [knowledge/research_log.md](knowledge/research_log.md) | Журнал исследований, включая отрицательные результаты |
