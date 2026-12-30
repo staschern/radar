@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модельный портфель — 30 декабря 2026 (внеплановая)</title>
+<style>
+  :root{
+    --bg:#0a0e16; --card:#131a26; --card-2:#0f1520; --line:#232d3d;
+    --text:#e8edf5; --muted:#8a97ab; --dim:#5d6879;
+    --gold:#e0a95c; --blue:#5b9bf5; --up:#5bd88a; --down:#e08a8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font-family:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1100px; margin:0 auto; padding:28px 20px 64px}
+  .hero{border:1px solid var(--line); border-radius:14px; background:
+    linear-gradient(160deg,#141c2b 0%,var(--card) 60%); padding:30px 28px; margin-bottom:22px}
+  .eyebrow{color:var(--gold); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600}
+  h1{margin:10px 0 6px; font-size:clamp(24px,4.5vw,36px); line-height:1.15; font-weight:800; letter-spacing:-.02em}
+  .hero .date{color:var(--muted); font-size:14px}
+  .pulse{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px}
+  .metric{background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .metric .k{color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+  .metric .v{font-size:22px; font-weight:700; margin-top:6px; letter-spacing:-.02em}
+  .metric .d{font-size:13px; margin-top:2px; font-weight:600}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .metric.accent .v{color:var(--gold)}
+  section{background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:24px 26px; margin-bottom:18px}
+  h2{margin:0 0 4px; font-size:19px; font-weight:700; color:var(--gold); letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:16px}
+  h3{margin:20px 0 8px; font-size:15px; font-weight:700}
+  .tag{display:inline-block; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 8px; border-radius:999px; font-weight:700; vertical-align:middle}
+  .tag.fact{background:rgba(91,155,245,.14); color:var(--blue); border:1px solid rgba(91,155,245,.3)}
+  .tag.est{background:rgba(224,169,92,.12); color:var(--gold); border:1px solid rgba(224,169,92,.3)}
+  .tag.op{background:rgba(224,138,138,.12); color:var(--down); border:1px solid rgba(224,138,138,.3)}
+  .est-note{color:var(--dim); font-size:12px; font-style:italic}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:10px}
+  table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px}
+  th{text-align:left; color:var(--muted); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    font-weight:600; padding:0 10px 10px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:10px 10px 10px 0; border-bottom:1px solid rgba(35,45,61,.55); vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .instr{font-weight:700; letter-spacing:.02em; line-height:1.3; white-space:normal}
+  .instr .code{display:block; font-weight:400; font-size:10.5px; color:var(--dim);
+    letter-spacing:.04em; margin-top:2px; font-variant-numeric:tabular-nums}
+  .num{font-variant-numeric:tabular-nums}
+  .foot{display:flex; justify-content:space-between; gap:14px; margin-top:18px; padding-top:14px;
+    border-top:1px solid var(--line); color:var(--dim); font-size:11px}
+  .disclaimer{margin-top:26px; padding:16px 18px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card-2); color:var(--muted); font-size:12px; line-height:1.6}
+  .legend{display:flex; flex-wrap:wrap; gap:12px; margin-top:10px; font-size:12.5px}
+  .legend .sw{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  ul.plain{margin:8px 0 0; padding-left:18px}
+  ul.plain li{margin:4px 0}
+  .bars{margin-top:10px}
+  .barrow{display:flex; align-items:center; gap:10px; margin:6px 0; font-size:12.5px}
+  .barrow .lbl{width:110px; flex:none; color:var(--muted)}
+  .barrow .track{flex:1; height:14px; background:#1b2433; border-radius:7px; overflow:hidden; position:relative}
+  .barrow .fill{height:100%; border-radius:7px}
+  .barrow .val{width:70px; flex:none; text-align:right; font-variant-numeric:tabular-nums}
+  .callout{border:1px solid rgba(224,169,92,.35); background:rgba(224,169,92,.08); border-radius:12px;
+    padding:14px 16px; margin-bottom:16px; font-size:13.5px}
+  @media print{
+    body{background:var(--bg)}
+    .wrap{max-width:none; padding:0}
+    section,.hero,.metric{break-inside:avoid; page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+  @media (max-width:560px){
+    section{padding:18px 16px} .wrap{padding:16px 12px 40px} .hero{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Модельный и контрольный портфели · Внеплановый пересмотр</div>
+    <h1>Внеплановое пополнение и ребалансировка — перенесены со пятницы 01.01.2027 из-за новогодних каникул биржи</h1>
+    <div class="date">Среда, 30 декабря 2026 (последний торговый день года) · тип пересмотра: adhoc</div>
+    <div class="pulse">
+      <div class="metric"><div class="k">Модельный, стоимость</div><div class="v num">1 033 135 ₽</div>
+        <div class="d down">P&amp;L -16 865 ₽ / -1,61% · TWR -1,50%</div></div>
+      <div class="metric"><div class="k">Контрольный, стоимость</div><div class="v num">98 458 ₽</div>
+        <div class="d down">P&amp;L -1 542 ₽ / -1,54% · TWR -3,33%</div></div>
+      <div class="metric accent"><div class="k">Взносы (внепланово)</div><div class="v num">2 500 ₽ / 5 000 ₽</div>
+        <div class="d flat">модельный / контрольный</div></div>
+      <div class="metric"><div class="k">TWR vs IMOEX с 18.08.2026</div><div class="v num down">отстают</div>
+        <div class="d flat">IMOEX +3,62% · модельный -1,50% · контрольный -3,33%</div></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="callout">
+      <strong>Почему сегодня, а не в пятницу.</strong> Ближайшая по графику пятница — 01.01.2027, Новый год;
+      Московская биржа полностью закрыта 31.12.2026-03.01.2027, сегодня (среда, 30.12.2026) — последний
+      торговый день уходящего года. По прямому указанию заказчика блок «пополнение + ребалансировка»,
+      который обычно выполняется по пятницам, выполнен сегодня вместо пропускаемой праздничной пятницы.
+      Сам радар за 30.12.2026 <code>flag_portfolio_review=false</code> — пороги methodology §4 не пройдены
+      (день IMOEX +0,33%, неделя -1,63%, ключевая ставка без изменений, ОФЗ 10л -0,10 п.п./день) — пересмотр
+      внеплановый по воле заказчика, не по сигналу методологии. Полная хронология решений — в
+      <code>docs/knowledge/portfolio_decisions_log.md</code>, запись от 30.12.2026.
+    </div>
+    <h2>Главное за внеплановый пересмотр</h2>
+    <ul class="plain">
+      <li>§2.1 (купоны/дивиденды) — зачислений нет: ближайшие события календаря (ВЭБ2Р-50 05.01, НОВАТЭК1Р3 03.01, РостелP16R 12.01, Газпн3P13R 15.01.2027) позже сегодняшнего пересмотра.</li>
+      <li>§10 (фиксация прибыли) — не сработало (максимум LKOH +17,36%, снизился с +22,95% неделю назад вместе с просадкой цены; далеко от порога +75%).</li>
+      <li>§10а (доля внутри акций, порог ±20%) — не сработало; максимум по модулю — MOEX +11,62% (было +11,18%).</li>
+      <li>§10б (золото) — целевая доля без изменений (12%): отклонение USD/RUB от MA200 +2,72% (было +2,68%), внутри мёртвой зоны.</li>
+      <li>Взнос модельного (2 500 ₽): самый недовешенный тикер внутри акций — YDEX (-9,88%), но его лот (3 138,50 ₽) дороже взноса — выбран следующий доступный, ROSN (-6,20%), 8 шт. по 312,05 ₽.</li>
+      <li>Контрольный портфель (n=20-й взнос, 5 000 ₽ умолчание): 10 покупок по алгоритму §11.2 на сумму 6 380,09 ₽, остаток 20 100,92 ₽ — в LQDT. Пула хватило без продаж избыточных позиций.</li>
+      <li>Отставание контрольного портфеля от темпа (20/30/40 млн) чуть выросло: было -3,21/-3,70/-4,03%, стало -3,58/-4,10/-4,45% — в пределах шума (~5%), не устойчивое ухудшение.</li>
+      <li>Крипто-портфель НЕ ребалансируется вручную сегодня (ритм — по субботам); предварительная сверка факт/цель на 26.12.2026 (все 5 основных активов в пределах ±0,08 п.п. от цели, недовес только по стейблкоинам -1,50 п.п.) — см. раздел 16б радара за 30.12.2026.</li>
+    </ul>
+    <div class="foot"><span>Модельный и аналитический контрольный портфели — не реальные сделки, не индивидуальная инвестиционная рекомендация</span><span></span></div>
+  </section>
+
+  <!-- МОДЕЛЬНЫЙ ПОРТФЕЛЬ -->
+  <section>
+    <h2>Модельный портфель</h2>
+    <div class="sub">Старт 18.08.2026, 1 000 000 ₽. Взносы 2 500 ₽/нед (сегодня — внепланово, вместо 01.01.2027). Цены — MOEX ISS, снимок ~14:06-14:09 мск 30.12.2026 (HTTP порт 80, см. methodology §29 / data_sources.md).</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Доля</th><th>Лоты</th><th>Ср. цена</th><th>Доходность позиции</th><th>Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">Сбербанк<span class="code">SBER</span></td><td class="num">6,76%</td><td class="num">254</td><td class="num">273,57</td><td class="num up">+0,48%</td><td class="num">69 819,52</td></tr>
+          <tr><td class="instr">ЛУКОЙЛ<span class="code">LKOH</span></td><td class="num">5,87%</td><td class="num">12</td><td class="num">4306,71</td><td class="num up">+17,36%</td><td class="num">60 654,00</td></tr>
+          <tr><td class="instr">Сургутнефтегаз, преф<span class="code">SNGSP</span></td><td class="num">4,32%</td><td class="num">105</td><td class="num">41,66</td><td class="num up">+1,95%</td><td class="num">44 593,50</td></tr>
+          <tr><td class="instr">Полюс<span class="code">PLZL</span></td><td class="num">3,80%</td><td class="num">49</td><td class="num">1045,07</td><td class="num down">-23,38%</td><td class="num">39 239,20</td></tr>
+          <tr><td class="instr">ГМК Норникель<span class="code">GMKN</span></td><td class="num">3,42%</td><td class="num">33</td><td class="num">115,18</td><td class="num down">-7,08%</td><td class="num">35 316,60</td></tr>
+          <tr><td class="instr">Роснефть<span class="code">ROSN</span></td><td class="num">3,56%</td><td class="num">118</td><td class="num">318,9958<span class="tag fact" style="margin-left:6px">+8 сегодня</span></td><td class="num down">-2,18%</td><td class="num">36 821,90</td></tr>
+          <tr><td class="instr">Т-Технологии<span class="code">T</span></td><td class="num">3,29%</td><td class="num">127</td><td class="num">254,51</td><td class="num up">+5,22%</td><td class="num">34 010,60</td></tr>
+          <tr><td class="instr">Московская биржа<span class="code">MOEX</span></td><td class="num">2,82%</td><td class="num">18</td><td class="num">150,44</td><td class="num up">+7,70%</td><td class="num">29 165,40</td></tr>
+          <tr><td class="instr">Яндекс<span class="code">YDEX</span></td><td class="num">1,82%</td><td class="num">6</td><td class="num">3593,50</td><td class="num down">-12,66%</td><td class="num">18 831,00</td></tr>
+          <tr><td class="instr">ОФЗ 26238<span class="code">SU26238RMFS4</span></td><td class="num">10,21%</td><td class="num">212</td><td class="num">—</td><td class="num">YTM 16,88% · дюр. 6,88г</td><td class="num">105 442,44</td></tr>
+          <tr><td class="instr">ОФЗ 26243<span class="code">SU26243RMFS4</span></td><td class="num">7,64%</td><td class="num">120</td><td class="num">—</td><td class="num">YTM 17,26% · дюр. 5,99г</td><td class="num">78 960,00</td></tr>
+          <tr><td class="instr">ВЭБ.РФ 2Р-50<span class="code">RU000A10B8D9</span></td><td class="num">6,22%</td><td class="num">64</td><td class="num">—</td><td class="num">YTM ≈15,8% · дюр. ≈0,25г <span class="tag est">оценка</span></td><td class="num">64 224,00</td></tr>
+          <tr><td class="instr">Газпромнефть БО 3P13R<span class="code">RU000A109B33</span></td><td class="num">6,24%</td><td class="num">64</td><td class="num">—</td><td class="num">YTM ≈16,8% · дюр. ≈1,02г <span class="tag est">оценка</span></td><td class="num">64 460,80</td></tr>
+          <tr><td class="instr">Ростелеком 1P16R<span class="code">RU000A10BG13</span></td><td class="num">7,85%</td><td class="num">80</td><td class="num">—</td><td class="num">YTM 13,04% · дюр. 0,26г</td><td class="num">81 120,00</td></tr>
+          <tr><td class="instr">НОВАТЭК 1Р3 (замещ.)<span class="code">RU000A10AUX8</span></td><td class="num">8,08%</td><td class="num">10</td><td class="num">—</td><td class="num">YTM 7,82% · дюр. 1,09г</td><td class="num">83 517,42</td></tr>
+          <tr><td class="instr">БПИФ ВИМ Золото<span class="code">GOLD</span></td><td class="num">11,61%</td><td class="num">49 081 пай.</td><td class="num">—</td><td class="num">—</td><td class="num">119 953,96</td></tr>
+          <tr><td class="instr">БПИФ ВИМ Ликвидность<span class="code">LQDT</span></td><td class="num">6,49%</td><td class="num">≈30 831 пай.</td><td class="num">—</td><td class="num">—</td><td class="num">67 004,67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Риск-доля (ТЗ §5.2): не занята — 0% от портфеля, свободный лимит 5% (1,5% на позицию), текущих кандидатов в очереди нет.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:#5b9bf5"></span>Акции 35,66%</span>
+      <span><span class="sw" style="background:#e0a95c"></span>Облигации 46,24%</span>
+      <span><span class="sw" style="background:#f2c879"></span>Золото 11,61%</span>
+      <span><span class="sw" style="background:#5d6879"></span>Кэш (LQDT) 6,49%</span>
+    </div>
+    <svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Распределение модельного портфеля по классам активов" style="margin-top:12px">
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#1b2433" stroke-width="26"/>
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#5b9bf5" stroke-width="26"
+        stroke-dasharray="156.88 282.94" stroke-dashoffset="0" transform="rotate(-90 90 90)"/>
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#e0a95c" stroke-width="26"
+        stroke-dasharray="203.41 236.41" stroke-dashoffset="-156.88" transform="rotate(-90 90 90)"/>
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#f2c879" stroke-width="26"
+        stroke-dasharray="51.07 388.75" stroke-dashoffset="-360.29" transform="rotate(-90 90 90)"/>
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#5d6879" stroke-width="26"
+        stroke-dasharray="28.53 411.29" stroke-dashoffset="-411.36" transform="rotate(-90 90 90)"/>
+      <text x="90" y="86" text-anchor="middle" fill="#e8edf5" font-size="15" font-weight="700">1 033 135 ₽</text>
+      <text x="90" y="104" text-anchor="middle" fill="#8a97ab" font-size="11">стоимость</text>
+    </svg>
+
+    <h3>Отклонение долей внутри группы «акции» (§10а, порог ±20%)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Тикер</th><th>Целевая доля в группе</th><th>Факт. доля в группе</th><th>Отклонение %</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">SBER</td><td class="num">18,57%</td><td class="num">19,08%</td><td class="num up">+2,74%</td></tr>
+          <tr><td class="instr">LKOH</td><td class="num">17,14%</td><td class="num">16,57%</td><td class="num down">-3,30%</td></tr>
+          <tr><td class="instr">SNGSP</td><td class="num">11,43%</td><td class="num">12,19%</td><td class="num up">+6,61%</td></tr>
+          <tr><td class="instr">PLZL</td><td class="num">11,43%</td><td class="num">10,72%</td><td class="num down">-6,19%</td></tr>
+          <tr><td class="instr">GMKN</td><td class="num">10,00%</td><td class="num">9,65%</td><td class="num down">-3,49%</td></tr>
+          <tr><td class="instr">ROSN</td><td class="num">10,00%</td><td class="num">9,38%</td><td class="num down">-6,20%</td></tr>
+          <tr><td class="instr">T</td><td class="num">8,57%</td><td class="num">9,29%</td><td class="num up">+8,44%</td></tr>
+          <tr><td class="instr">MOEX</td><td class="num">7,14%</td><td class="num">7,97%</td><td class="num up">+11,62%</td></tr>
+          <tr><td class="instr">YDEX</td><td class="num">5,71%</td><td class="num">5,15%</td><td class="num down">-9,88%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Порог ±20% не пройден ни у одной бумаги. MOEX (+11,62%) и T (+8,44%) — крупнейшие отклонения, растут неделя к неделе (проверяемая гипотеза №37, journal).</p>
+
+    <h3>Куда направлен взнос недели</h3>
+    <p>2 500 ₽ — в акции (самый недовешенный класс, -1,2185 п.п. до взноса: факт 35,509% против цели 36,7275%, цель без изменений — ключевая ставка 14,0% не менялась с 18.12.2026). Внутри акций самый недовешенный по модулю тикер — YDEX (-9,88%), но его лот (3 138,50 ₽, lotsize=1) дороже всего взноса целиком — не куплен. Следующие по недовесу — ROSN (-6,20%) и PLZL (-6,19%), отклонения почти идентичны; выбран <strong>ROSN</strong> (лот 312,05 ₽) как позволяющий закрыть весь бюджет взноса целыми лотами без непропорционально большого остатка. Куплено 8 шт. по 312,05 ₽ = 2 496,40 ₽, комиссия 0,05% = 1,25 ₽, остаток 2,35 ₽ — в LQDT. Накопленный буфер денежного рынка (LQDT) — 67 004,67 ₽ (6,49% портфеля).</p>
+
+    <h3>Доходность: факт vs TWR vs IMOEX</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+        <tbody>
+          <tr><td>Вложено всего (net_invested)</td><td class="num">1 050 000 ₽</td></tr>
+          <tr><td>Фактический результат (pnl_rub / pnl_pct)</td><td class="num down">-16 864,99 ₽ / -1,6062%</td></tr>
+          <tr><td>TWR с 18.08.2026</td><td class="num down">-1,4998%</td></tr>
+          <tr><td>IMOEX за тот же период (2093,22 → 2168,97)</td><td class="num up">+3,619%</td></tr>
+          <tr><td>Просадка от пика TWR (16.10.2026, +3,4484%)</td><td class="num down">-4,7832%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">TWR, не pnl_pct, — корректная метрика для сравнения с индексом (methodology §9). Просадка далека от порога 25% (инвестпрофиль §2.2) — отдельный блок не требуется.</p>
+
+    <h3>Стоимость портфеля во времени (инлайн SVG)</h3>
+    <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Стоимость модельного портфеля во времени">
+      <line x1="10" y1="10" x2="10" y2="210" stroke="#232d3d"/>
+      <line x1="10" y1="210" x2="630" y2="210" stroke="#232d3d"/>
+      <polyline points="10.0,210.0 37.0,210.0 63.9,194.5 90.9,173.0 117.8,113.2 144.8,113.2 171.7,120.9 198.7,98.9 225.7,87.9 252.6,165.3 279.6,89.6 306.5,50.1 333.5,20.5 360.4,78.4 387.4,42.0 414.3,40.0 441.3,10.0 468.3,120.1 495.2,91.7 522.2,65.0 549.1,106.2 576.1,112.2 603.0,94.8 630.0,98.5"
+        fill="none" stroke="#5b9bf5" stroke-width="2.5"/>
+      <g fill="#e0a95c">
+        <circle cx="37.0" cy="210.0" r="2.5"/><circle cx="63.9" cy="194.5" r="2.5"/><circle cx="90.9" cy="173.0" r="2.5"/>
+        <circle cx="117.8" cy="113.2" r="2.5"/><circle cx="144.8" cy="113.2" r="2.5"/><circle cx="171.7" cy="120.9" r="2.5"/>
+        <circle cx="198.7" cy="98.9" r="2.5"/><circle cx="225.7" cy="87.9" r="2.5"/><circle cx="252.6" cy="165.3" r="2.5"/>
+        <circle cx="279.6" cy="89.6" r="2.5"/><circle cx="306.5" cy="50.1" r="2.5"/><circle cx="333.5" cy="20.5" r="2.5"/>
+        <circle cx="360.4" cy="78.4" r="2.5"/><circle cx="387.4" cy="42.0" r="2.5"/><circle cx="414.3" cy="40.0" r="2.5"/>
+        <circle cx="441.3" cy="10.0" r="2.5"/><circle cx="468.3" cy="120.1" r="2.5"/><circle cx="495.2" cy="91.7" r="2.5"/>
+        <circle cx="522.2" cy="65.0" r="2.5"/><circle cx="549.1" cy="106.2" r="2.5"/><circle cx="576.1" cy="112.2" r="2.5"/>
+        <circle cx="603.0" cy="94.8" r="2.5"/>
+      </g>
+      <circle cx="10.0" cy="210.0" r="4" fill="#5bd88a"/>
+      <circle cx="630.0" cy="98.5" r="4" fill="#e08a8a"/>
+      <text x="10" y="226" fill="#8a97ab" font-size="11">18.08 (день 0, старт 999 500 ₽)</text>
+      <text x="470" y="226" fill="#8a97ab" font-size="11">30.12 (1 033 135 ₽, внеплановый взнос)</text>
+    </svg>
+    <p class="est-note">Мелкие золотые точки — еженедельные взносы (2 500 ₽ каждый, включая сегодняшний внеплановый). Линия включает эффект взносов, не только рыночную переоценку — для чистой доходности см. TWR выше, не эту линию.</p>
+    <div class="foot"><span>Модельный портфель: аналитическое упражнение, не реальные сделки, не инвестиционная рекомендация</span><span></span></div>
+  </section>
+
+  <!-- КОНТРОЛЬНЫЙ ПОРТФЕЛЬ -->
+  <section>
+    <h2>Контрольный портфель (§11)</h2>
+    <div class="sub">Старт 21.08.2026, 0 ₽. Взнос 5 000 ₽/нед (умолчание — заказчик другую сумму не называл). Выравнивание по алгоритму §11.2 — повторяет сегодняшнюю (уже обновлённую) структуру модельного.</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Доля</th><th>Лоты</th><th>Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">БПИФ ВИМ Золото<span class="code">GOLD</span></td><td class="num">11,61%</td><td class="num">4 677 паёв</td><td class="num">11 430,58</td></tr>
+          <tr><td class="instr">ОФЗ 26238<span class="code">SU26238RMFS4</span></td><td class="num">10,10%</td><td class="num">20</td><td class="num">9 947,40</td></tr>
+          <tr><td class="instr">ОФЗ 26243<span class="code">SU26243RMFS4</span></td><td class="num">7,35%</td><td class="num">11</td><td class="num">7 238,00</td></tr>
+          <tr><td class="instr">Ростелеком 1P16R<span class="code">RU000A10BG13</span></td><td class="num">7,21%</td><td class="num">7</td><td class="num">7 098,00</td></tr>
+          <tr><td class="instr">Сбербанк<span class="code">SBER</span></td><td class="num">6,70%</td><td class="num">24</td><td class="num">6 597,12</td></tr>
+          <tr><td class="instr">Газпромнефть БО 3P13R<span class="code">RU000A109B33</span></td><td class="num">6,14%</td><td class="num">6</td><td class="num">6 043,20</td></tr>
+          <tr><td class="instr">ВЭБ.РФ 2Р-50<span class="code">RU000A10B8D9</span></td><td class="num">6,12%</td><td class="num">6</td><td class="num">6 021,00</td></tr>
+          <tr><td class="instr">ЛУКОЙЛ<span class="code">LKOH</span></td><td class="num">5,13%</td><td class="num">1</td><td class="num">5 054,50</td></tr>
+          <tr><td class="instr">Сургутнефтегаз, преф<span class="code">SNGSP</span></td><td class="num">4,31%</td><td class="num">10</td><td class="num">4 247,00</td></tr>
+          <tr><td class="instr">Роснефть<span class="code">ROSN</span></td><td class="num">3,49%</td><td class="num">11</td><td class="num">3 432,55</td></tr>
+          <tr><td class="instr">Т-Технологии<span class="code">T</span></td><td class="num">3,26%</td><td class="num">12</td><td class="num">3 213,60</td></tr>
+          <tr><td class="instr">ГМК Норникель<span class="code">GMKN</span></td><td class="num">3,26%</td><td class="num">3</td><td class="num">3 210,60</td></tr>
+          <tr><td class="instr">Полюс<span class="code">PLZL</span></td><td class="num">3,25%</td><td class="num">4</td><td class="num">3 203,20</td></tr>
+          <tr><td class="instr">Московская биржа<span class="code">MOEX</span></td><td class="num">1,65%</td><td class="num">1</td><td class="num">1 620,30</td></tr>
+          <tr><td class="instr">НОВАТЭК 1Р3<span class="code">—</span></td><td class="num">0%</td><td class="num">0</td><td class="num">0,00 (структурный барьер)</td></tr>
+          <tr><td class="instr">Яндекс<span class="code">YDEX</span></td><td class="num">0%</td><td class="num">0</td><td class="num">0,00 (структурный барьер)</td></tr>
+          <tr><td class="instr">БПИФ ВИМ Ликвидность<span class="code">LQDT</span></td><td class="num">20,42%</td><td class="num">≈9 249 паёв</td><td class="num">20 100,92</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Что куплено в этот пересмотр (§11.2, сводка)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Докуплено</th><th>Сумма</th><th>Было лотов → стало</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">GOLD</td><td class="num">+226 паёв</td><td class="num">552,34 ₽</td><td class="num">4 451 → 4 677</td></tr>
+          <tr><td class="instr">ОФЗ 26238</td><td class="num">+1 лот</td><td class="num">497,37 ₽</td><td class="num">19 → 20</td></tr>
+          <tr><td class="instr">ОФЗ 26243</td><td class="num">+1 лот</td><td class="num">658,00 ₽</td><td class="num">10 → 11</td></tr>
+          <tr><td class="instr">SBER</td><td class="num">+1 лот</td><td class="num">274,88 ₽</td><td class="num">23 → 24</td></tr>
+          <tr><td class="instr">Газпн3P13R</td><td class="num">+1 лот</td><td class="num">1 007,20 ₽</td><td class="num">5 → 6</td></tr>
+          <tr><td class="instr">ВЭБ2Р-50</td><td class="num">+1 лот</td><td class="num">1 003,50 ₽</td><td class="num">5 → 6</td></tr>
+          <tr><td class="instr">SNGSP</td><td class="num">+1 лот</td><td class="num">424,70 ₽</td><td class="num">9 → 10</td></tr>
+          <tr><td class="instr">ROSN</td><td class="num">+2 лота</td><td class="num">624,10 ₽</td><td class="num">9 → 11</td></tr>
+          <tr><td class="instr">GMKN</td><td class="num">+1 лот</td><td class="num">1 070,20 ₽</td><td class="num">2 → 3</td></tr>
+          <tr><td class="instr">T</td><td class="num">+1 лот</td><td class="num">267,80 ₽</td><td class="num">11 → 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Продаж не было — пул (остаток буфера 21 484,20 ₽ + взнос 5 000 ₽ = 26 484,20 ₽) полностью покрыл все желаемые покупки без необходимости продавать избыточные позиции. Потрачено 6 380,09 ₽, комиссия 0,05% = 3,19 ₽, остаток 20 100,92 ₽ — в LQDT.</p>
+
+    <h3>Доля в основном / доля в контрольном / отклонение (§11.2)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Инструмент</th><th>Доля в модельном</th><th>Доля в контрольном</th><th>Отклонение, п.п.</th><th>Барьер</th></tr></thead>
+        <tbody>
+          <tr><td class="instr">GOLD</td><td class="num">11,61%</td><td class="num">11,61%</td><td class="num flat">0,00</td><td>—</td></tr>
+          <tr><td class="instr">ОФЗ 26238</td><td class="num">10,21%</td><td class="num">10,10%</td><td class="num down">-0,10</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">ОФЗ 26243</td><td class="num">7,64%</td><td class="num">7,35%</td><td class="num down">-0,29</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">РостелP16R</td><td class="num">7,85%</td><td class="num">7,21%</td><td class="num down">-0,64</td><td>временный, ~1 нед. (гэп 632,97₽&lt;лот)</td></tr>
+          <tr><td class="instr">SBER</td><td class="num">6,76%</td><td class="num">6,70%</td><td class="num flat">-0,06</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">Газпн3P13R</td><td class="num">6,24%</td><td class="num">6,14%</td><td class="num down">-0,10</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">ВЭБ2Р-50</td><td class="num">6,22%</td><td class="num">6,12%</td><td class="num down">-0,10</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">LKOH</td><td class="num">5,87%</td><td class="num">5,13%</td><td class="num down">-0,74</td><td>временный, ~1 нед. (гэп 726,06₽&lt;лот)</td></tr>
+          <tr><td class="instr">SNGSP</td><td class="num">4,32%</td><td class="num">4,31%</td><td class="num flat">-0,01</td><td>временный, ~1 нед.</td></tr>
+          <tr><td class="instr">ROSN</td><td class="num">3,56%</td><td class="num">3,49%</td><td class="num flat">-0,07</td><td>—</td></tr>
+          <tr><td class="instr">T</td><td class="num">3,29%</td><td class="num">3,26%</td><td class="num flat">-0,03</td><td>—</td></tr>
+          <tr><td class="instr">GMKN</td><td class="num">3,42%</td><td class="num">3,26%</td><td class="num down">-0,16</td><td>—</td></tr>
+          <tr><td class="instr">PLZL</td><td class="num">3,80%</td><td class="num">3,25%</td><td class="num down">-0,55</td><td>временный, ~1 нед. (гэп 536,45₽&lt;лот)</td></tr>
+          <tr><td class="instr">MOEX</td><td class="num">2,82%</td><td class="num">1,65%</td><td class="num down">-1,17</td><td>временный, ~1 нед. (гэп 1 159,26₽&lt;лот)</td></tr>
+          <tr><td class="instr">НОВАТЭК1Р3</td><td class="num">8,08%</td><td class="num">0%</td><td class="num down">-8,08</td><td><strong>структурный</strong> (цель 7 959,50 ₽ &lt; лот 8 351,74 ₽) — нужен рост портфеля, не недели</td></tr>
+          <tr><td class="instr">YDEX</td><td class="num">1,82%</td><td class="num">0%</td><td class="num down">-1,82</td><td><strong>структурный</strong> (цель 1 794,65 ₽ &lt; лот 3 138,50 ₽) — нужен рост портфеля</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Классовое отклонение: акции -9,58 п.п., облигации -15,47 п.п., золото -0,00 п.п., кэш +15,42 п.п. (буфер ждёт закрытия временных и структурных барьеров).</p>
+
+    <h3>Сверка с темпом (план 5 000 ₽/нед → 20/30/40 млн за 20 лет)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Цель</th><th>План (n=20)</th><th>Факт</th><th>Разница, ₽</th><th>Разница, %</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>20 млн ₽</td><td class="num">102 113,00</td><td class="num">98 457,97</td><td class="num down">-3 655,03</td><td class="num down">-3,58%</td><td>отстаём незначительно</td></tr>
+          <tr><td>30 млн ₽</td><td class="num">102 665,00</td><td class="num">98 457,97</td><td class="num down">-4 207,03</td><td class="num down">-4,10%</td><td>отстаём незначительно</td></tr>
+          <tr><td>40 млн ₽</td><td class="num">103 043,00</td><td class="num">98 457,97</td><td class="num down">-4 585,03</td><td class="num down">-4,45%</td><td>отстаём незначительно</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="est-note">Источник линии темпа — data/control_portfolio_pace.json (методика — methodology §21). n=20-й взнос — сегодняшний внеплановый взнос засчитан вместо пропущенной пятницы 01.01.2027. Отставание чуть выросло относительно прошлой недели (было -3,21/-3,70/-4,03%), но остаётся в пределах шума (~5%) — не 3-я неделя подряд глубже 5%, устойчивое отставание не фиксируется.</p>
+    <div class="foot"><span>Аналитический контрольный портфель — не инвестиционная рекомендация</span><span></span></div>
+  </section>
+
+  <!-- СРАВНЕНИЕ ПОРТФЕЛЕЙ -->
+  <section>
+    <h2>Сравнение портфелей</h2>
+    <div class="grid2">
+      <div>
+        <h3>Отклонение структуры по классам, п.п. (контрольный минус модельный)</h3>
+        <div class="bars">
+          <div class="barrow"><div class="lbl">Акции</div><div class="track"><div class="fill" style="width:28.75%;background:#e08a8a;margin-left:21.25%"></div></div><div class="val">-9,58</div></div>
+          <div class="barrow"><div class="lbl">Облигации</div><div class="track"><div class="fill" style="width:46.41%;background:#e08a8a;margin-left:3.59%"></div></div><div class="val">-15,47</div></div>
+          <div class="barrow"><div class="lbl">Золото</div><div class="track"><div class="fill" style="width:1%;background:#5bd88a;margin-left:50%"></div></div><div class="val">-0,00</div></div>
+          <div class="barrow"><div class="lbl">Кэш</div><div class="track"><div class="fill" style="width:46.25%;background:#5bd88a;margin-left:50%"></div></div><div class="val">+15,42</div></div>
+        </div>
+      </div>
+      <div>
+        <h3>TWR, разница</h3>
+        <div class="bars">
+          <div class="barrow"><div class="lbl">Модельный</div><div class="track"><div class="fill" style="width:22.5%;background:#e08a8a;margin-left:27.5%"></div></div><div class="val">-1,50%</div></div>
+          <div class="barrow"><div class="lbl">Контрольный</div><div class="track"><div class="fill" style="width:49.94%;background:#e08a8a;margin-left:0.06%"></div></div><div class="val">-3,33%</div></div>
+        </div>
+        <p class="est-note">Разница TWR (контрольный минус модельный): -1,8292 п.п. — контрольный заметно отстаёт, в основном из-за структурных барьеров НОВАТЭК1Р3/YDEX (суммарно -9,90 п.п. веса, не отыгранных более 4 месяцев) и крупного буфера кэша (+15,42 п.п.), который пока не работает на доходность.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Аналитический материал, не инвестиционная рекомендация</span><span></span></div>
+  </section>
+
+  <!-- ОБОСНОВАНИЕ -->
+  <section>
+    <h2>Обоснование решений и проверка гипотез</h2>
+    <p><strong>Что оправдалось:</strong> усреднение внутри акций снова направлено в наиболее недовешенный доступный тикер (на этот раз ROSN вместо PLZL/YDEX), в соответствии с принципом §10а.1 — после фактической недоступности самого недовешенного тикера (YDEX) по цене лота. Гипотеза №34 (структурный барьер LKOH в контрольном может ослабнуть за 4-6 недель) частично подтвердилась раньше срока — LKOH сегодня лишь временный барьер (гэп 726,06₽ < лот), не структурный, хотя прошло только 2 недели из заявленных 4-6.</p>
+    <p><strong>Что не подтвердилось:</strong> гипотеза №35 (ястребиный сигнал ЦБ от 18.12 → рост доходности ОФЗ 10л в ближайшие 2-3 выпуска) по-прежнему опровергается на второй из 2-3 заявленных проверок — доходность ОФЗ 10л (≈17,07%) практически не изменилась и остаётся ниже уровня 18.12 (17,335%). Финальная, третья проверка — в первом выпуске после новогодних праздников.</p>
+    <p><strong>Новые проверяемые гипотезы этого пересмотра</strong> (полные формулировки — docs/knowledge/portfolio_decisions_log.md):</p>
+    <ul class="plain">
+      <li>№38 — решение «ROSN вместо YDEX/PLZL при недоступности самого недовешенного тикера» как обобщение §10а.1 на случай нехватки бюджета взноса на лот.</li>
+      <li>№39 — внеплановый перенос пятничной ребалансировки на среду из-за каникул биржи не должен создать разрывов в TWR-цепочке и подсчёте n для control_portfolio_pace при следующем регулярном пересмотре (не ранее 08-11.01.2027).</li>
+    </ul>
+    <h3>Соответствие инвестпрофилю</h3>
+    <p>Акции 35,66% (коридор §10в ~12-71%, динамически от ключевой ставки) — внутри коридора. Облигации 46,24% — внутри коридора. Золото 11,61% (коридор 8-30%) — внутри коридора, близко к базе 12%. Валютно-чувствительная экспозиция (золото + экспортёры LKOH/SNGSP/GMKN/ROSN) — заметно выше ориентира ≥40% портфеля, без изменений. Просадка от пика TWR -4,78% — далеко от безусловного лимита (инвестпрофиль требует отдельный блок при &gt;25% — не требуется).</p>
+    <div class="foot"><span>Аналитический материал, не инвестиционная рекомендация</span><span></span></div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Дисклеймер.</strong> Модельный портфель — аналитическое упражнение на условную сумму
+    1 000 000 ₽, контрольный портфель — отдельное аналитическое упражнение, повторяющее структуру
+    модельного по алгоритму §11.2. <strong>Ни один из них не является реальными сделками или
+    индивидуальной инвестиционной рекомендацией.</strong> Сегодняшний пересмотр — внеплановый, выполнен
+    по прямому указанию заказчика вместо пропускаемой праздничной пятницы 01.01.2027 (новогодние каникулы
+    Мосбиржи 31.12.2026-03.01.2027). Приведённые доли, цены, доходности и сверка с темпом — расчёты на
+    основе открытых данных MOEX ISS и cbr.ru на ~14:06-14:09 мск 30.12.2026, могли измениться к моменту
+    чтения. Решения о покупке/продаже реальных активов принимаются самостоятельно и с учётом собственной
+    финансовой ситуации.
+  </div>
+
+</div>
+</body>
+</html>
